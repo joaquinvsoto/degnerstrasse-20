@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degnerstraße 20 Apartment</title>
+<meta name="claude:search" content="A trilingual (English, German, Spanish) listing page for a two-room ground-floor apartment with patio in Berlin, available from March 2027. Visitors browse photos, click rooms on an interactive floor plan, read the application requirements and pick furniture for sale, then download their list as a PDF or send it as a request. It looks like a clean real-estate exposé with warm parquet tones.">
+<meta name="description" content="2-Zimmer-Neubauwohnung mit Terrasse ab 1. März 2027, Möbel zur Übernahme. / 2-room new-build flat with terrace, furniture for sale.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Degnerstraße 20, Berlin: 2-Zimmer-Neubauwohnung & Möbel">
+<meta property="og:description" content="Frei ab 1. März 2027 · Fotos, Grundriss und Möbelliste">
+<meta property="og:image" content="https://joaquinvsoto.github.io/degnerstrasse-20/img/fotos/sala-sofa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy, practical — a landlord's exposé, not an ad.
+   IDEA: a printed Wohnungs-Exposé: photo, floor plan, facts sheet, then the furniture price list.
+   PICTURE: the bright window photo full-bleed, then the real floor plan with clickable rooms.
+   COLOUR and TYPE: white walls, oak parquet #b9874f as accent, slate-blue curtain #3e5563 as support; Archivo + Inter.
+   LAYOUT: one column of full-width bands; grids collapse to one column under 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121619);--ink:light-dark(#1b2226,#eef1f2);--mute:light-dark(#5b666c,#a5b0b5);
+--line:light-dark(#e3e6e8,#2a3237);--soft:light-dark(#f4f1ec,#1a2024);--oak:light-dark(#9a6b35,#d6a56b);
+--slate:light-dark(#3e5563,#9fb7c4);--slateBg:light-dark(#3e5563,#1d2a31);--card:light-dark(#ffffff,#171c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}h3{font-size:19px}
+a{color:var(--slate)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 26px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Archivo;font-size:17px;margin-right:auto}
+.links{display:flex;gap:16px;flex-wrap:wrap}.links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 13px;font-size:13px;font-weight:600;min-height:20px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;color:#fff;background:#2a3338 url(img/fotos/sala-sofa.jpg) center 60%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(10,16,20,.78))}
+.hero .in{position:relative;padding:clamp(24px,5vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(34px,5.4vw,58px);max-width:18ch}
+.hero p{max-width:56ch;font-size:17px;opacity:.92}
+.pill{display:inline-block;background:var(--oak);color:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:-1px}
+.facts div{background:var(--card);padding:16px 18px}.facts span{display:block;color:var(--mute);font-size:13px}.facts strong{font-family:Archivo;font-size:22px;white-space:nowrap}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:var(--soft)}
+.gal figcaption{font-size:14px;color:var(--mute);padding-top:6px}
+.ctrl{display:flex;gap:8px;margin:12px 0 0}
+.btn{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;min-height:22px;text-align:center;box-sizing:border-box;min-height:44px}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.planbox{position:relative;background:#f0f0f0;border-radius:14px;overflow:hidden}
+.planbox img{width:100%;display:block}.planbox svg{position:absolute;inset:0;width:100%;height:100%}
+.planbox polygon{fill:rgba(154,107,53,0);stroke:none;cursor:pointer;transition:fill .2s}
+.planbox polygon:hover,.planbox polygon.on{fill:rgba(154,107,53,.28);stroke:#9a6b35;stroke-width:5}
+.room{background:var(--soft);border-radius:14px;padding:20px}
+.room img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin:12px 0}
+.room .nophoto{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--mute);margin:12px 0;text-align:center;padding:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--card)}
+.chip[aria-pressed=true]{background:var(--slateBg);color:#fff;border-color:var(--slateBg)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:500;width:38%}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--slateBg);color:#fff;display:grid;place-items:center;font-weight:700;font-family:Archivo}
+.docs{padding-left:20px;margin:0}.docs li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--oak);padding:4px 0 4px 12px;margin-top:16px}
+.dark{background:var(--slateBg);color:#fff}.dark .lead{color:#d5e0e6}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.item{background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.item .ph{aspect-ratio:1;background:#fff;display:grid;place-items:center}
+.item .ph img{width:100%;height:100%;object-fit:contain}
+.item .ph .np{color:#8a949a;font-size:13px;text-align:center;padding:12px}
+.item .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item .t{font-weight:600;line-height:1.3}.item .r{font-size:13px;color:var(--mute)}
+.item .p{font-family:Archivo;font-size:22px;font-weight:700;white-space:nowrap;margin-top:auto}
+.item .p small{font-size:13px;font-weight:500;color:var(--mute);font-family:Inter}
+.item label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.item input{flex:none;width:20px;height:20px;accent-color:#9a6b35}
+.item.sel{outline:2px solid var(--oak)}
+.free .p{color:#3f7d4e}
+.cart{position:sticky;bottom:12px;margin-top:24px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.cart strong{font-family:Archivo;font-size:20px}.cart .grow{flex:1}
+textarea{width:100%;min-height:150px;font:15px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink)}
+.bundle{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--slateBg);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:22px}
+.bundle strong{display:block;font:800 clamp(21px,3vw,28px)/1.15 Archivo,sans-serif}.bundle div{flex:1 1 260px}.bundle span{color:#d5e0e6}
+.bundle .btn{background:#fff;color:#1b2226;border-color:#fff}
+.item .ph{position:relative;overflow:hidden}.item .ph img{position:absolute;inset:0;cursor:zoom-in}.item .ph img.cov{object-fit:cover}
+.item .ph i{position:absolute;left:8px;bottom:8px;font:500 13px/1 Inter,sans-serif;background:#ffffffd9;color:#4a555b;padding:4px 7px;border-radius:6px}
+#cnt{color:var(--mute)}
+.req{margin-top:28px;background:var(--soft);border-radius:16px;padding:clamp(18px,3vw,32px);scroll-margin-top:72px}.req h3{font-size:26px;margin-bottom:10px}
+#list{list-style:none;margin:0;padding:0}#list li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}#list span{flex:1;overflow-wrap:anywhere}#list b{white-space:nowrap}
+#list button{all:unset;cursor:pointer;width:44px;height:44px;text-align:center;color:var(--mute)}#list button:focus-visible{outline:3px solid var(--oak)}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px}.sum strong{font:800 28px/1.1 Archivo,sans-serif;white-space:nowrap}.sum s{font-size:17px;font-weight:500;color:var(--mute)}
+form label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}form input{width:100%;font:16px/1.4 Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);margin-bottom:14px}
+form textarea{font-size:16px;margin-bottom:10px}#yo{min-height:84px}.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .btn{flex:1 1 180px}#stat{min-height:24px;margin:8px 0;font-size:14px;color:var(--mute)}
+.btn.wa{background:#1b7f4b;color:#fff;border-color:#1b7f4b}[hidden]{display:none!important}
+footer{color:var(--mute);font-size:14px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:16px}.lb.on{display:grid}.lb img{max-width:100%;max-height:90vh;border-radius:8px}
+.lb button{position:absolute;top:12px;right:12px;color:#fff;border-color:#fff8}
+@media(max-width:860px){.plan,.two{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:8px 14px}.links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.links a{flex:none;padding:10px 0}html{scroll-padding-top:112px}.req{scroll-margin-top:112px}}
+@media(max-width:600px){table{font-size:14px}th{width:42%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item .p{font-size:19px}.item .b{padding:10px}.item .t{font-size:15px;overflow-wrap:break-word;hyphens:auto}.cart{padding:10px 12px;gap:8px}.cart .grow{flex:1 1 100%}.cart .btn{flex:1}.bundle{padding:18px}.bundle .btn{width:100%}.facts strong{font-size:19px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{min-height:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.planbox polygon{transition:none}}
+@media(max-width:400px){.hero h1{font-size:8.2vw}h2{font-size:7.4vw;hyphens:auto}.btn,.chip{padding-inline:12px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Degnerstraße 20</b>
+<div class="links"><a href="#furniture" data-t="navFurn"></a><a href="#contact" data-t="navContact"></a><a href="#photos" data-t="navPhotos"></a><a href="#plan" data-t="navPlan"></a><a href="#details" data-t="navDetails"></a><a href="#apply" data-t="navApply"></a></div>
+<div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="es">ES</button></div></div></nav>
+
+<header class="hero"><div class="in">
+<span class="pill" data-t="avail"></span>
+<h1 data-t="title"></h1>
+<p data-t="intro"></p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="facts" id="facts"></div>
+</div></section>
+
+<section class="band" id="photos" style="padding-top:8px"><div class="wrap">
+<h2 data-t="photosH"></h2>
+<div class="gal" id="gal"></div>
+<div class="ctrl"><button class="btn" id="prev" aria-label="Previous">←</button><button class="btn" id="next" aria-label="Next">→</button></div>
+</div></section>
+
+<section class="band" id="plan" style="background:var(--soft)"><div class="wrap">
+<h2 data-t="planH"></h2><p class="lead" data-t="planLead"></p>
+<div class="plan">
+<div><div class="planbox"><img src="img/plano.jpg" alt="Floor plan"><svg viewBox="0 0 1080 1201" id="svg"></svg></div>
+</div>
+<div class="room" id="room"></div>
+</div></div></section>
+
+<section class="band" id="details"><div class="wrap two">
+<div><h2 data-t="detH"></h2><table id="det"></table></div>
+<div><h2 data-t="featH"></h2><ul class="docs" id="feat"></ul>
+<h3 style="margin-top:28px" data-t="areaH"></h3><p data-t="area"></p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Degnerstra%C3%9Fe+20,+13053+Berlin" data-t="map"></a></div>
+</div></section>
+
+<section class="band dark" id="apply"><div class="wrap">
+<h2 data-t="applyH"></h2><p class="lead" data-t="applyLead"></p>
+<div class="two">
+<div><h3 style="margin-bottom:16px" data-t="stepsH"></h3><ol class="steps" id="steps"></ol></div>
+<div><h3 style="margin-bottom:12px" data-t="docsH"></h3><ul class="docs" id="docs"></ul>
+<p class="note" style="color:#d5e0e6" data-t="docsNote"></p></div>
+</div></div></section>
+
+<section class="band" id="furniture"><div class="wrap">
+<h2 data-t="furnH"></h2><p class="lead" data-t="furnLead"></p>
+<div class="bundle"><div><strong data-t="bunT"></strong><span id="bunD"></span></div><button class="btn" id="bunB"></button></div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<h3 style="margin:40px 0 6px" data-t="freeH"></h3><p class="lead" data-t="freeLead"></p>
+<div class="grid free" id="free"></div>
+<div class="cart" id="cart"><div class="grow" aria-live="polite"><strong id="tot">0 €</strong> <span id="cnt"></span></div>
+<button class="btn" id="clear" data-t="clear"></button><button class="btn solid" id="msgBtn" data-t="msgBtn"></button></div>
+<div class="req" id="request"><h3 data-t="reqH"></h3><p id="reqEmpty" data-t="reqEmpty"></p>
+<div id="reqFull" hidden><p class="lead" data-t="reqLead"></p><div class="two">
+<div><ul id="list"></ul><div class="sum"><span id="sumL"></span><strong id="sumV"></strong></div><p class="note" id="hint" hidden></p></div>
+<form id="form"><label for="yn" data-t="yn"></label><input id="yn" autocomplete="name"><label for="yc" data-t="yc"></label><input id="yc" autocomplete="email"><label for="yo" data-t="yo"></label><textarea id="yo" rows="3"></textarea>
+<div class="acts"><button type="button" class="btn solid" id="pdf" data-t="pdf"></button><a class="btn wa" id="wa" data-t="wa" target="_blank" rel="noopener" hidden></a></div><p id="stat" role="status"></p>
+<label for="msg" data-t="msgHelp"></label><textarea id="msg" readonly></textarea><button type="button" class="btn" id="copy" data-t="copy"></button> <span id="copied" role="status"></span></form>
+</div></div></div>
+</div></section>
+
+<section class="band" id="contact" style="background:var(--soft)"><div class="wrap">
+<h2 data-t="contactH"></h2><p class="lead" data-t="contact"></p>
+<div class="ctrl" style="flex-wrap:wrap"><a class="btn solid" href="https://www.wg-gesucht.de/14469712.html">WG-Gesucht</a><a class="btn solid" href="https://www.kleinanzeigen.de/s-anzeige/modern-2-room-new-build-apartment-approx-60-52-sqm-/3594181978-203-3357">Kleinanzeigen</a></div>
+</div></section>
+<footer class="band" style="padding-top:20px;padding-bottom:28px"><div class="wrap" data-t="foot"></div></footer>
+<div class="lb" id="lb"><img alt=""><button class="btn" id="lbx">✕</button></div>
+
+<script>
+{
+const T={
+en:{navPhotos:"Photos",navPlan:"Floor plan",navDetails:"Details",navApply:"How to apply",navFurn:"Furniture",
+avail:"Available from 1 March 2027",title:"Modern 2-room new-build apartment with terrace in Alt-Hohenschönhausen",
+intro:"New build from 2025, approx. 60.5 m² on the ground floor: bright living/dining room with a fully fitted open kitchen, a quiet bedroom, modern shower room, storage room and a private terrace. Parquet floors, floor-to-ceiling windows and exterior roller shutters.",
+photosH:"Photos",planH:"Floor plan",planLead:"Tap a room on the plan to see its photos. The plan is schematic and not to scale.",
+detH:"Key facts",featH:"Features",areaH:"The neighbourhood",
+area:"Degnerstraße is a quiet residential street in Alt-Hohenschönhausen (Lichtenberg), in a quiet, green setting. REWE, Kaufland, Lidl and Aldi are close by, as are parks and the Obersee and Orankesee lakes. Tram M5 runs directly to Alexanderplatz in about 30 minutes.",
+map:"Open in Google Maps",applyH:"How to apply",
+applyLead:"We are relocating abroad for work, so the property management (Hausverwaltung) is looking for a new tenant to take over with a new contract of your own. They make the final decision.",
+stepsH:"The process",docsH:"Documents the property management asks for",
+docsNote:"The management will send the official self-disclosure form and information sheet; we will pass them on to you. The list above is the usual set in Berlin, the information sheet is binding.",
+furnH:"Furniture & household items for sale",furnLead:"Buying furniture is optional and not a condition for the apartment. As the next tenant you can take over pieces so they stay in place; anyone else is welcome to buy and pick up. Prices are negotiable. Tick what you want, then download your list as a PDF or send us your request.",
+all:"All",freeH:"Free to a good home",freeLead:"These items are free for whoever takes them away.",
+sel:"Selected:",clear:"Clear",msgBtn:"See my list",reqH:"Your request",reqEmpty:"You haven't picked anything yet. Tick “I want this” on the items above.",reqLead:"Check your list, then download it as a PDF or send it to us. Nothing is binding: we confirm availability and pick-up with you.",
+bunT:"Take all the furniture for 900 €",bunD:s=>"Everything for sale on this list, instead of "+s+" separately.",bunB:"Select everything",bunOn:"Everything selected",bunHint:"For 900 € you can take everything on the sale list.",bunLine:"Offer for everything",total:"Total",
+want:"I want this",pcs:n=>"Set of "+n,stock:"Product image",rm:"Remove",yn:"Your name",yc:"Email or phone",yo:"Comment (optional)",phO:"When would you like to view or pick up?",
+pdf:"Download PDF",pdfing:"Creating PDF…",pdfOk:"PDF downloaded.",pdfNo:"The PDF could not be created. Please copy the message instead.",wa:"Send via WhatsApp",msgHelp:"Or copy this message and send it via WG-Gesucht or Kleinanzeigen:",
+pT:"Furniture request",pI:"Item",pP:"Price",pD:"Date",pN:"Name",pC:"Contact",pO:"Comment",pF:"Non-binding request. Availability and pick-up to be confirmed.",copy:"Copy message",copiedOk:"Copied!",copiedNo:"Select the text and copy it manually.",
+items:n=>n===1?"1 item":n+" items",onReq:"Price on request",free:"Free",nophoto:"Photo coming soon",
+contactH:"Interested?",navContact:"Contact",contact:"Send us a message through our listing on WG-Gesucht or Kleinanzeigen. Tell us a little about yourself and when you would like to view the apartment; viewings are possible by appointment from 28 December.",
+foot:"Degnerstraße 20, 13053 Berlin · Private listing by the current tenants. All information without guarantee; the rental contract is concluded with the property management.",
+msgIntro:"Hello! I saw your furniture list for Degnerstraße 20 and I am interested in:",msgEnd:"Could we arrange a time to see and pick them up? Thanks!",
+},
+de:{navPhotos:"Fotos",navPlan:"Grundriss",navDetails:"Details",navApply:"Bewerbung",navFurn:"Möbel",
+avail:"Frei ab 1. März 2027",title:"Moderne 2-Zimmer-Neubauwohnung mit Terrasse in Alt-Hohenschönhausen",
+intro:"Neubau (Erstbezug 2025), ca. 60,5 m² im Erdgeschoss: heller Wohn-/Essbereich mit offener Einbauküche, ruhiges Schlafzimmer, modernes Duschbad, Abstellraum und eigene Terrasse. Parkett, bodentiefe Fenster und Außenrollläden.",
+photosH:"Fotos",planH:"Grundriss",planLead:"Tippe auf einen Raum, um seine Fotos zu sehen. Der Grundriss ist schematisch und nicht maßstabsgetreu.",
+detH:"Eckdaten",featH:"Ausstattung",areaH:"Die Umgebung",
+area:"Die Degnerstraße ist eine ruhige Wohnstraße in Alt-Hohenschönhausen (Lichtenberg) im Grünen. REWE, Kaufland, Lidl und Aldi sind in der Nähe, ebenso Parks sowie Obersee und Orankesee. Die Tram M5 fährt direkt zum Alexanderplatz (ca. 30 Minuten).",
+map:"In Google Maps öffnen",applyH:"So bewirbst du dich",
+applyLead:"Wir ziehen beruflich ins Ausland. Die Hausverwaltung sucht deshalb einen Nachmieter, der einen eigenen, neuen Mietvertrag erhält. Die Entscheidung trifft die Hausverwaltung.",
+stepsH:"Ablauf",docsH:"Unterlagen, die die Hausverwaltung verlangt",
+docsNote:"Die offizielle Selbstauskunft und das Merkblatt der Hausverwaltung leiten wir dir weiter. Die Liste oben ist der in Berlin übliche Umfang, verbindlich ist das Merkblatt.",
+furnH:"Möbel & Haushaltsgegenstände zu verkaufen",furnLead:"Der Möbelkauf ist freiwillig und keine Bedingung für die Wohnung. Als Nachmieter kannst du Stücke übernehmen, sie bleiben dann einfach stehen; alle anderen können kaufen und abholen. Preise VB. Hake an, was du möchtest, und lade deine Liste als PDF herunter oder schick uns deine Anfrage.",
+all:"Alle",freeH:"Zu verschenken",freeLead:"Diese Dinge gibt es gratis für Selbstabholer.",
+sel:"Ausgewählt:",clear:"Leeren",msgBtn:"Meine Liste",reqH:"Deine Anfrage",reqEmpty:"Du hast noch nichts ausgewählt. Hake oben bei den Artikeln „Möchte ich“ an.",reqLead:"Prüfe deine Liste und lade sie als PDF herunter oder schick sie uns. Alles unverbindlich: Verfügbarkeit und Abholung klären wir mit dir.",
+bunT:"Alle Möbel zusammen für 900 €",bunD:s=>"Alles, was auf dieser Liste zum Verkauf steht, statt einzeln "+s+".",bunB:"Alles auswählen",bunOn:"Alles ausgewählt",bunHint:"Für 900 € bekommst du alles von der Verkaufsliste.",bunLine:"Angebot für alles",total:"Summe",
+want:"Möchte ich",pcs:n=>n+"er-Set",stock:"Produktbild",rm:"Entfernen",yn:"Dein Name",yc:"E-Mail oder Telefon",yo:"Kommentar (optional)",phO:"Wann möchtest du besichtigen oder abholen?",
+pdf:"PDF herunterladen",pdfing:"PDF wird erstellt…",pdfOk:"PDF heruntergeladen.",pdfNo:"Das PDF konnte nicht erstellt werden. Bitte kopiere stattdessen die Nachricht.",wa:"Per WhatsApp senden",msgHelp:"Oder kopiere diese Nachricht und schick sie über WG-Gesucht oder Kleinanzeigen:",
+pT:"Möbelanfrage",pI:"Artikel",pP:"Preis",pD:"Datum",pN:"Name",pC:"Kontakt",pO:"Kommentar",pF:"Unverbindliche Anfrage. Verfügbarkeit und Abholung nach Absprache.",copy:"Nachricht kopieren",copiedOk:"Kopiert!",copiedNo:"Bitte Text markieren und manuell kopieren.",
+items:n=>n===1?"1 Artikel":n+" Artikel",onReq:"Preis auf Anfrage",free:"Gratis",nophoto:"Foto folgt",
+contactH:"Interesse?",navContact:"Kontakt",contact:"Schreib uns über unsere Anzeige auf WG-Gesucht oder Kleinanzeigen. Erzähl kurz etwas über dich und wann du die Wohnung besichtigen möchtest; Besichtigungen sind nach Vereinbarung ab dem 28. Dezember möglich.",
+foot:"Degnerstraße 20, 13053 Berlin · Private Anzeige der aktuellen Mieter. Alle Angaben ohne Gewähr; der Mietvertrag wird mit der Hausverwaltung geschlossen.",
+msgIntro:"Hallo! Ich habe eure Möbelliste für die Degnerstraße 20 gesehen und interessiere mich für:",msgEnd:"Können wir einen Termin zum Anschauen und Abholen ausmachen? Danke!",
+},
+es:{navPhotos:"Fotos",navPlan:"Plano",navDetails:"Detalles",navApply:"Cómo aplicar",navFurn:"Muebles",
+avail:"Disponible desde el 1 de marzo de 2027",title:"Departamento moderno de 2 ambientes en obra nueva con terraza en Alt-Hohenschönhausen",
+intro:"Obra nueva (2025), aprox. 60.5 m² en planta baja: sala-comedor luminosa con cocina integral abierta y equipada, recámara tranquila, baño moderno con regadera, bodega y terraza propia. Parquet, ventanales de piso a techo y persianas exteriores.",
+photosH:"Fotos",planH:"Plano",planLead:"Toca un espacio del plano para ver sus fotos. El plano es esquemático y no está a escala.",
+detH:"Datos clave",featH:"Características",areaH:"La zona",
+area:"La Degnerstraße es una calle residencial tranquila en Alt-Hohenschönhausen (Lichtenberg), rodeada de áreas verdes. Cerca hay REWE, Kaufland, Lidl y Aldi, parques y los lagos Obersee y Orankesee. El tranvía M5 llega directo a Alexanderplatz en unos 30 minutos.",
+map:"Abrir en Google Maps",applyH:"Cómo aplicar",
+applyLead:"Nos mudamos al extranjero por trabajo, así que la administración (Hausverwaltung) busca un nuevo inquilino que firme un contrato propio y nuevo. La decisión final es de la administración.",
+stepsH:"El proceso",docsH:"Documentos que pide la administración",
+docsNote:"La administración nos envía el formulario oficial de autodeclaración y la hoja informativa; te los reenviamos. La lista de arriba es la habitual en Berlín; lo que vale es la hoja informativa.",
+furnH:"Muebles y artículos del hogar en venta",furnLead:"Comprar muebles es opcional y no es condición para rentar el depa. Si eres el próximo inquilino puedes quedarte con lo que quieras y se queda en su lugar; cualquier otra persona puede comprar y recoger. Precios negociables. Marca lo que quieres y descarga tu lista en PDF o mándanos tu solicitud.",
+all:"Todo",freeH:"Se regala",freeLead:"Estas cosas son gratis para quien las recoja.",
+sel:"Seleccionado:",clear:"Limpiar",msgBtn:"Ver mi lista",reqH:"Tu solicitud",reqEmpty:"Todavía no eliges nada. Marca «Lo quiero» en los artículos de arriba.",reqLead:"Revisa tu lista y descárgala en PDF o mándanosla. No te compromete a nada: confirmamos contigo disponibilidad y entrega.",
+bunT:"Llévate todos los muebles por 900 €",bunD:s=>"Todo lo que está en venta en esta lista, en lugar de "+s+" por separado.",bunB:"Seleccionar todo",bunOn:"Todo seleccionado",bunHint:"Por 900 € te llevas todo lo que está en venta.",bunLine:"Oferta por todo",total:"Total",
+want:"Lo quiero",pcs:n=>"Juego de "+n,stock:"Imagen de producto",rm:"Quitar",yn:"Tu nombre",yc:"Correo o teléfono",yo:"Comentario (opcional)",phO:"¿Cuándo te gustaría verlos o recogerlos?",
+pdf:"Descargar PDF",pdfing:"Creando PDF…",pdfOk:"PDF descargado.",pdfNo:"No se pudo crear el PDF. Copia el mensaje, por favor.",wa:"Enviar por WhatsApp",msgHelp:"O copia este mensaje y mándalo por WG-Gesucht o Kleinanzeigen:",
+pT:"Solicitud de muebles",pI:"Artículo",pP:"Precio",pD:"Fecha",pN:"Nombre",pC:"Contacto",pO:"Comentario",pF:"Solicitud sin compromiso. Disponibilidad y entrega por confirmar.",copy:"Copiar mensaje",copiedOk:"¡Copiado!",copiedNo:"Selecciona el texto y cópialo a mano.",
+items:n=>n===1?"1 artículo":n+" artículos",onReq:"Precio a consultar",free:"Gratis",nophoto:"Foto próximamente",
+contactH:"¿Te interesa?",navContact:"Contacto",contact:"Escríbenos a través de nuestro anuncio en WG-Gesucht o Kleinanzeigen. Cuéntanos un poco de ti y cuándo te gustaría ver el depa; hay visitas con cita a partir del 28 de diciembre.",
+foot:"Degnerstraße 20, 13053 Berlín · Anuncio privado de los inquilinos actuales. Información sin garantía; el contrato de renta se firma con la administración.",
+msgIntro:"¡Hola! Vi su lista de muebles de la Degnerstraße 20 y me interesa:",msgEnd:"¿Podemos quedar para verlos y recogerlos? ¡Gracias!",
+}};
+const FACTS=[["warm",{en:"Total rent",de:"Warmmiete",es:"Renta total"},"1,300 €"],["cold",{en:"Cold rent",de:"Kaltmiete",es:"Renta neta"},"1,100 €"],["size",{en:"Living space",de:"Wohnfläche",es:"Superficie"},"≈ 60.5 m²"],["rooms",{en:"Rooms",de:"Zimmer",es:"Ambientes"},"2"],["dep",{en:"Deposit",de:"Kaution",es:"Depósito"},"3,300 €"],["from",{en:"Available",de:"Frei ab",es:"Disponible"},{en:"1 Mar 2027",de:"01.03.2027",es:"1 mar 2027"}]];
+const DET={en:[["Address","Degnerstraße 20, 13053 Berlin (Alt-Hohenschönhausen)"],["Living space","≈ 60.52 m² (terrace counted at 25%)"],["Rooms","Living/dining room with open kitchen, bedroom, bathroom, hall, storage room, terrace"],["Floor","Ground floor"],["Building","New build, first occupancy June 2025"],["Cold rent","1,100 €"],["Utilities incl. heating","200 € (prepayment)"],["Total rent","1,300 € per month"],["Deposit","3,300 €"],["Contract","Indefinite, index-linked lease (Indexmiete)"],["Move-in","From 1 March 2027 (contracts start on the 1st or 16th of a month)"],["Landlord","Property management; new contract directly with them"]],
+de:[["Adresse","Degnerstraße 20, 13053 Berlin (Alt-Hohenschönhausen)"],["Wohnfläche","ca. 60,52 m² (Terrasse zu 25 % angerechnet)"],["Räume","Wohn-/Essbereich mit offener Küche, Schlafzimmer, Bad, Flur, Abstellraum, Terrasse"],["Lage im Haus","Erdgeschoss"],["Gebäude","Neubau, Erstbezug Juni 2025"],["Kaltmiete","1.100 €"],["Betriebskosten inkl. Heizung","200 € (Vorauszahlung)"],["Warmmiete","1.300 € monatlich"],["Kaution","3.300 €"],["Vertrag","Unbefristeter Indexmietvertrag"],["Einzug","Ab 1. März 2027 (Vertragsbeginn jeweils zum 1. oder 16. eines Monats)"],["Vermieter","Hausverwaltung; neuer Vertrag direkt mit ihr"]],
+es:[["Dirección","Degnerstraße 20, 13053 Berlín (Alt-Hohenschönhausen)"],["Superficie","≈ 60.52 m² (terraza contada al 25 %)"],["Espacios","Sala-comedor con cocina abierta, recámara, baño, recibidor, bodega, terraza"],["Piso","Planta baja"],["Edificio","Obra nueva, primera ocupación junio 2025"],["Renta neta (Kaltmiete)","1,100 €"],["Gastos incl. calefacción","200 € (anticipo)"],["Renta total (Warmmiete)","1,300 € al mes"],["Depósito","3,300 €"],["Contrato","Indefinido, renta indexada (Indexmiete)"],["Entrada","Desde el 1 de marzo de 2027 (los contratos inician el día 1 o 16 del mes)"],["Arrendador","La administración; contrato nuevo directo con ellos"]]};
+const FEAT={en:["Floor-to-ceiling windows in living room and bedroom","Private terrace with direct access from the living room","Parquet flooring and exterior roller shutters","Fully fitted open kitchen: stove, oven, extractor hood, fridge-freezer, dishwasher and sink","Bathroom with walk-in glass shower, washing machine connection and mirror cabinet","Separate storage room off the hall"],
+de:["Bodentiefe Fenster in Wohn- und Schlafzimmer","Eigene Terrasse mit direktem Zugang vom Wohnzimmer","Parkett und Außenrollläden","Offene Einbauküche mit Herd, Backofen, Dunstabzug, Kühl-Gefrier-Kombi, Geschirrspüler und Spüle","Bad mit bodengleicher Glasdusche, Waschmaschinenanschluss und Spiegelschrank","Separater Abstellraum vom Flur"],
+es:["Ventanales de piso a techo en sala y recámara","Terraza propia con acceso directo desde la sala","Parquet y persianas exteriores","Cocina integral abierta: estufa, horno, campana, refrigerador con congelador, lavavajillas y tarja","Baño con regadera de cristal a ras de piso, conexión para lavadora y gabinete con espejo","Bodega independiente junto al recibidor"]};
+const STEPS={en:["Message us and view the apartment.","Fill in the self-disclosure form (Selbstauskunft) and gather the documents listed here.","We pass your application to the property management for review.","If approved, you sign your own new rental contract with them, starting 1 or 16 March 2027.","Optional: decide which furniture you want to take over; it is recorded in an agreement with the management (Schönheitsreparaturen-Vereinbarung)."],
+de:["Schreib uns und besichtige die Wohnung.","Selbstauskunft ausfüllen und die hier genannten Unterlagen zusammenstellen.","Wir leiten deine Bewerbung zur Prüfung an die Hausverwaltung weiter.","Nach Zusage unterschreibst du deinen eigenen neuen Mietvertrag mit Beginn 1. oder 16. März 2027.","Optional: Möbelübernahme festlegen; sie wird in einer Vereinbarung über Schönheitsreparaturen mit der Hausverwaltung festgehalten."],
+es:["Escríbenos y visita el depa.","Llena el formulario de autodeclaración (Selbstauskunft) y junta los documentos de esta lista.","Enviamos tu solicitud a la administración para su revisión.","Si te aprueban, firmas tu propio contrato nuevo con ellos, a partir del 1 o 16 de marzo de 2027.","Opcional: decide qué muebles te quedas; se registra en un acuerdo de reparaciones estéticas con la administración."]};
+const DOCS={en:["Completed self-disclosure form (Mieterselbstauskunft)","Copy of passport or ID card (and residence permit, if applicable)","Proof of income: last 3 payslips, or employment contract; students: proof of funding or guarantor","Rent debt clearance certificate from your current landlord (Mietschuldenfreiheitsbescheinigung)","SCHUFA credit report"],
+de:["Ausgefüllte Mieterselbstauskunft","Kopie von Reisepass oder Personalausweis (ggf. Aufenthaltstitel)","Einkommensnachweis: letzte 3 Gehaltsabrechnungen oder Arbeitsvertrag; Studierende: Finanzierungsnachweis oder Bürgschaft","Mietschuldenfreiheitsbescheinigung des aktuellen Vermieters","SCHUFA-Auskunft"],
+es:["Formulario de autodeclaración (Mieterselbstauskunft) lleno","Copia de pasaporte o identificación (y permiso de residencia, si aplica)","Comprobante de ingresos: últimos 3 recibos de nómina o contrato de trabajo; estudiantes: comprobante de financiamiento o aval","Constancia de no adeudo de renta del arrendador actual (Mietschuldenfreiheitsbescheinigung)","Reporte de crédito SCHUFA"]};
+const ROOMS=[
+{k:"living",pts:"212,96 800,395 800,792 212,792",n:{en:"Living room & kitchen",de:"Wohnzimmer & Küche",es:"Sala-comedor y cocina"},img:["sala-sofa","sala-bife","comedor","escritorio","cocina","cocina-2"]},
+{k:"bed",pts:"212,800 680,800 680,1142 212,1142",n:{en:"Bedroom",de:"Schlafzimmer",es:"Recámara"},img:["dormitorio","dormitorio-2"]},
+{k:"bath",pts:"792,478 1000,478 1000,792 792,792",n:{en:"Bathroom",de:"Bad",es:"Baño"},img:["bano","bano-2"]},
+{k:"hall",pts:"686,796 1000,796 1000,922 836,922 836,1138 686,1138",n:{en:"Hall",de:"Flur",es:"Recibidor"},img:["recibidor","recibidor-2"]},
+{k:"store",pts:"840,926 1000,926 1000,1138 840,1138",n:{en:"Storage room",de:"Abstellraum",es:"Bodega"},img:["almacen"]},
+{k:"patio",pts:"22,442 190,442 190,778 22,778",n:{en:"Terrace",de:"Terrasse",es:"Terraza"},img:["terraza","exterior"]}];
+const RN={bed:{en:"Bedroom",de:"Schlafzimmer",es:"Recámara"},bath:{en:"Bathroom",de:"Bad",es:"Baño"},living:{en:"Living room",de:"Wohnzimmer",es:"Sala"},kitchen:{en:"Kitchen",de:"Küche",es:"Cocina"},hall:{en:"Hall",de:"Flur",es:"Entrada"},store:{en:"Storage",de:"Abstellraum",es:"Bodega"},plants:{en:"Plants",de:"Pflanzen",es:"Plantas"}};
+// [id, room, price for the whole set, photo, {en,de,es}, pieces (default 1)]; FREE has no price
+const SALE=[
+["cama","bed",150,"cama",{en:"IKEA BRIMNES bed with headboard & drawers",de:"IKEA BRIMNES Bett mit Kopfteil & Schubladen",es:"Cama IKEA BRIMNES con cabecera y cajones"}],
+["closet","bed",50,"closet",{en:"IKEA BRIMNES wardrobe, 3 doors",de:"IKEA BRIMNES Kleiderschrank, 3-türig",es:"Clóset IKEA BRIMNES, 3 puertas"}],
+["caminadora","bed",100,"caminadora",{en:"Home Fitness Code treadmill",de:"Laufband Home Fitness Code",es:"Caminadora Home Fitness Code"}],
+["escritorio","bed",50,"escritorio",{en:"Height-adjustable desk",de:"Höhenverstellbarer Schreibtisch",es:"Escritorio de altura ajustable"}],
+["sillaesc","bed",35,"silla-ajustable",{en:"Ergonomic office chair, light blue",de:"Ergonomischer Bürostuhl, hellblau",es:"Silla ergonómica de escritorio, azul claro"}],
+["lampesc","bed",5,"",{en:"Desk lamp",de:"Schreibtischlampe",es:"Lámpara de escritorio"}],
+["lamptecho","bed",5,"lampara-techo",{en:"Ceiling lamp",de:"Deckenlampe",es:"Lámpara de techo"}],
+["cortinas","bed",30,"cortinas",{en:"Floral curtains",de:"Vorhänge mit Blumenmuster",es:"Cortinas floreadas"},2],
+["espejo","bath",20,"",{en:"Mirror",de:"Spiegel",es:"Espejo"}],
+["lupa","bath",5,"espejo-lupa",{en:"IKEA FRÄCK magnifying mirror",de:"IKEA FRÄCK Vergrößerungsspiegel",es:"Espejo de aumento IKEA FRÄCK"}],
+["estante","bath",25,"estante-bano",{en:"Tall black bathroom shelf",de:"Hohes schwarzes Badregal",es:"Estante alto negro de baño"}],
+["lavadora","bath",80,"lavadora",{en:"Bauknecht washing machine, 7 kg",de:"Bauknecht Waschmaschine, 7 kg",es:"Lavadora Bauknecht, 7 kg"}],
+["banquito","bath",2,"banquito",{en:"IKEA FÖRSIKTIG step stool",de:"IKEA FÖRSIKTIG Tritthocker",es:"Banquito escalón IKEA FÖRSIKTIG"}],
+["bascula","bath",5,"bascula",{en:"Digital scale",de:"Digitale Personenwaage",es:"Báscula digital"}],
+["bife","living",120,"bife",{en:"Grey sideboard",de:"Graues Sideboard",es:"Bifé gris"}],
+["tv","living",100,"tv",{en:"TV",de:"Fernseher",es:"Televisor"}],
+["mueblet","living",20,"mueble-tv",{en:"TV stand",de:"TV-Möbel",es:"Mueble de TV"}],
+["mesasc","living",10,"mesas-centro",{en:"Coffee tables",de:"Couchtische",es:"Mesas de centro"},2],
+["lampsala","living",20,"lampara-sala",{en:"Glass globe pendant lamps",de:"Hängelampen mit Glaskugel",es:"Lámparas colgantes de bola de cristal"},2],
+["tocadiscos","living",10,"tocadiscos",{en:"IKEA KALLAX shelf (record cabinet)",de:"IKEA KALLAX Regal (Plattenregal)",es:"Mueble para tocadiscos IKEA KALLAX"}],
+["mesacom","living",10,"mesa-comedor",{en:"Dining table (without chairs)",de:"Esstisch (ohne Stühle)",es:"Mesa de comedor (sin sillas)"}],
+["sillascom","living",20,"sillas-comedor",{en:"IKEA TEODORES dining chairs, white",de:"IKEA TEODORES Esszimmerstühle, weiß",es:"Sillas de comedor IKEA TEODORES, blancas"},2],
+["escpeq","living",15,"escritorio-peq",{en:"Small desk (without chair)",de:"Kleiner Schreibtisch (ohne Stuhl)",es:"Escritorio pequeño (sin silla)"}],
+["sillanegra","living",20,"silla-negra",{en:"Black office chair",de:"Schwarzer Bürostuhl",es:"Silla de escritorio negra"}],
+["estanterias","living",15,"estanterias",{en:"IKEA LACK wall shelves, white",de:"IKEA LACK Wandregale, weiß",es:"Estanterías de pared IKEA LACK, blancas"},2],
+["azules","living",25,"cortinas-azules",{en:"IKEA curtains, blue",de:"IKEA Vorhänge, blau",es:"Cortinas azules IKEA"},4],
+["blancas","living",15,"cortinas-blancas",{en:"Sheer white curtains",de:"Weiße, transparente Gardinen",es:"Cortinas blancas translúcidas"},7],
+["florero","living",10,"florero",{en:"White floor vase with dried flowers",de:"Weiße Bodenvase mit Trockenblumen",es:"Florero blanco con flores secas"}],
+["vasos","kitchen",5,"",{en:"Glasses",de:"Gläser",es:"Vasos"}],
+["batidora","kitchen",15,"batidora",{en:"Braun hand blender",de:"Braun Stabmixer",es:"Batidora de mano Braun"}],
+["orgaseo","kitchen",2,"",{en:"Cleaning supplies organiser",de:"Putzmittel-Organizer",es:"Organizador de limpieza"}],
+["ropero","hall",30,"ropero",{en:"Hall wardrobe with mirrors & drawers",de:"Garderobenschrank mit Spiegeln & Schubladen",es:"Ropero de entrada con espejos y cajones"}],
+["banco","hall",5,"mueble-entrada",{en:"Hall bench with drawer",de:"Flurbank mit Schublade",es:"Mueble de entrada con cajón"}],
+["perchero","hall",5,"perchero",{en:"Wall coat rack, 3 panels",de:"Wandgarderobe, 3 Paneele",es:"Perchero de pared, 3 paneles"}],
+["rackalm","store",15,"estante-almacen",{en:"Storage shelving unit",de:"Lagerregal",es:"Mueble organizador (estantería)"}],
+["zapatos","store",5,"rack-zapatos",{en:"Shoe rack",de:"Schuhregal",es:"Rack de zapatos"}],
+["tendedero","store",5,"",{en:"Clothes drying racks",de:"Wäscheständer",es:"Tendederos"}],
+["calathea","plants",10,"calathea",{en:"Calathea",de:"Calathea",es:"Calathea"}],
+["ficusc","plants",5,"ficus-cuarto",{en:"Ficus (bedroom)",de:"Ficus (Schlafzimmer)",es:"Ficus (recámara)"}],
+["monstera","plants",10,"monstera",{en:"Monsteras",de:"Monsteras",es:"Monsteras"}],
+["ficusg","plants",10,"ficus-grande",{en:"Large ficus",de:"Großer Ficus",es:"Ficus grande"}],
+["paola","plants",5,"",{en:"Houseplant",de:"Zimmerpflanze",es:"Planta"}],
+["pilea","plants",7,"pilea",{en:"Pilea",de:"Pilea",es:"Pilea"}],
+["helecho","plants",4,"helecho",{en:"Fern",de:"Farn",es:"Helecho"}]];
+const FREE=[
+["sofa","living","sofa",{en:"Sofa",de:"Sofa",es:"Sofá"}],
+["alfombra","living","alfombra",{en:"Rug",de:"Teppich",es:"Alfombra"}],
+["sillasg","living","sillas-grises",{en:"Grey chairs",de:"Graue Stühle",es:"Sillas grises"},2],
+["cuadro","living","cuadro",{en:"Framed picture",de:"Gerahmtes Bild",es:"Cuadro enmarcado"}],
+["masaje","living","",{en:"Foot massager",de:"Fußmassagegerät",es:"Masajeador de pies"}],
+["colchon","bed","",{en:"Mattress",de:"Matratze",es:"Colchón"}],
+["cesto","bed","",{en:"Laundry basket",de:"Wäschekorb",es:"Cesto de ropa"}],
+["arenero","bath","arenero",{en:"Covered cat litter box with mat & scoop",de:"Katzentoilette mit Haube, Matte & Schaufel",es:"Arenero cerrado para gato, con tapete y pala"}],
+["orgducha","bath","organizador-ducha",{en:"Shower caddy on wheels",de:"Duschregal mit Rollen",es:"Organizador de regadera"}],
+["orgcep","bath","",{en:"Toothbrush holders",de:"Zahnbürstenhalter",es:"Organizadores de cepillos"}],
+["inflable","store","",{en:"Air mattress",de:"Luftmatratze",es:"Colchón inflable"}],
+["aspiradora","store","aspiradora",{en:"Vacuum cleaner",de:"Staubsauger",es:"Aspiradora"}],
+["calchica","plants","",{en:"Small calatheas",de:"Kleine Calatheas",es:"Calatheas chicas"}],
+["floral","plants","",{en:"Flowering plant",de:"Blühpflanze",es:"Planta con flor"}]];
+// Price for taking every item in SALE
+const BUNDLE=900;
+// WhatsApp number that receives requests: digits only with country code, e.g. "4915112345678". Empty = button hidden.
+const WA="";
+// Real photos with a background fill the tile; the rest sit on white.
+const COVER=new Set(["escritorio","mesas-centro","escritorio-peq","silla-negra","cortinas-azules","cortinas-blancas","florero","ropero","mueble-entrada","perchero","calathea","monstera","pilea","helecho","sofa","alfombra","arenero"]);
+// Manufacturer/shop pictures rather than our own photo.
+const STOCK=new Set(["cama","closet","espejo-lupa","banquito","lampara-sala","tocadiscos","sillas-comedor","estanterias","batidora"]);
+const GAL=[["sala-sofa",{en:"Living room with sofa corner",de:"Wohnzimmer mit Sofaecke",es:"Sala con sofá"}],["sala-bife",{en:"Living room towards the window",de:"Wohnzimmer Richtung Fenster",es:"Sala hacia el ventanal"}],["comedor",{en:"Dining area",de:"Essbereich",es:"Comedor"}],["escritorio",{en:"Work corner by the window",de:"Arbeitsecke am Fenster",es:"Rincón de trabajo junto al ventanal"}],["cocina",{en:"Fitted kitchen",de:"Einbauküche",es:"Cocina integral"}],["cocina-2",{en:"Kitchen with dishwasher and oven",de:"Küche mit Geschirrspüler und Backofen",es:"Cocina con lavavajillas y horno"}],["dormitorio",{en:"Bedroom",de:"Schlafzimmer",es:"Recámara"}],["dormitorio-2",{en:"Bedroom with floor-to-ceiling window",de:"Schlafzimmer mit bodentiefem Fenster",es:"Recámara con ventanal"}],["bano",{en:"Bathroom with walk-in shower",de:"Bad mit bodengleicher Dusche",es:"Baño con regadera a ras de piso"}],["bano-2",{en:"Washbasin and mirror cabinet",de:"Waschbecken und Spiegelschrank",es:"Lavabo y gabinete con espejo"}],["recibidor",{en:"Hall and entrance door",de:"Flur und Eingangstür",es:"Recibidor y puerta de entrada"}],["recibidor-2",{en:"Hall",de:"Flur",es:"Recibidor"}],["terraza",{en:"Private terrace",de:"Eigene Terrasse",es:"Terraza propia"}],["exterior",{en:"Terrace and garden from outside",de:"Terrasse und Garten von außen",es:"Terraza y jardín desde afuera"}],["almacen",{en:"Storage room",de:"Abstellraum",es:"Bodega"}]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const nav=(navigator.language||"en").slice(0,2);
+let L=store.get("lang",["en","de","es"].includes(nav)?nav:"de");
+let sel=new Set(store.get("sel",[]).filter(id=>[...SALE,...FREE].some(i=>i[0]===id)));let filt="all";let cur="living";
+const eur=v=>v.toLocaleString(L==="en"?"en-GB":"de-DE")+" €";
+const price=v=>v===null?`<span style="font-size:16px">${esc(T[L].onReq)}</span>`:eur(v)+(L==="de"?" <small>VB</small>":"");
+
+function renderRoom(){const r=ROOMS.find(x=>x.k===cur);
+document.querySelectorAll("#svg polygon").forEach(p=>p.classList.toggle("on",p.dataset.k===cur));
+$("#room").innerHTML=`<h3>${esc(r.n[L])}</h3>`+
+(r.img.length?r.img.map(i=>`<img src="img/fotos/${i}.jpg" alt="${esc(r.n[L])}" data-z>`).join(""):`<div class="nophoto">${esc(T[L].nophoto)}</div>`)+
+`<div class="chips">${ROOMS.map(x=>`<button class="chip" data-r="${x.k}" aria-pressed="${x.k===cur}">${esc(x.n[L])}</button>`).join("")}</div>`;}
+
+const nm=(n,q)=>n[L]+(q>1?" ("+T[L].pcs(q)+")":"");
+const FULL=SALE.reduce((a,i)=>a+i[2],0);
+function card(it,free){const [id,room,p,ph,n,q]=free?[it[0],it[1],0,it[2],it[3],it[4]]:it;const on=sel.has(id);
+return `<article class="item${on?" sel":""}"><div class="ph">${ph?`<img src="img/muebles/${ph}.jpg" alt="${esc(n[L])}" loading="lazy" data-z${COVER.has(ph)?' class="cov"':""}>${STOCK.has(ph)?`<i>${esc(T[L].stock)}</i>`:""}`:`<span class="np">${esc(T[L].nophoto)}</span>`}</div>
+<div class="b"><div class="t">${esc(n[L])}</div><div class="r">${esc(RN[room][L])}${q>1?" · "+esc(T[L].pcs(q)):""}</div><div class="p">${free?esc(T[L].free):price(p)}</div>
+<label><input type="checkbox" id="c-${id}" data-id="${id}" ${on?"checked":""}> ${esc(T[L].want)}</label></div></article>`}
+
+function renderFurn(){const rooms=["all",...Object.keys(RN)];
+$("#filters").innerHTML=rooms.map(r=>`<button class="chip" data-f="${r}" aria-pressed="${r===filt}">${esc(r==="all"?T[L].all:RN[r][L])}</button>`).join("");
+$("#grid").innerHTML=SALE.filter(i=>filt==="all"||i[1]===filt).map(i=>card(i,false)).join("");
+$("#free").innerHTML=FREE.filter(i=>filt==="all"||i[1]===filt).map(i=>card(i,true)).join("")||`<p class="lead">—</p>`;
+renderCart();}
+
+function chosen(){return [...SALE.filter(i=>sel.has(i[0])).map(i=>({id:i[0],n:nm(i[4],i[5]),p:i[2],ph:i[3]})),...FREE.filter(i=>sel.has(i[0])).map(i=>({id:i[0],n:nm(i[3],i[4]),p:0,ph:i[2]}))]}
+function totals(){const c=chosen(),sum=c.reduce((a,b)=>a+b.p,0),all=SALE.every(i=>sel.has(i[0]));return{c,sum,all,tot:all?BUNDLE:sum}}
+const pr=x=>x.p?eur(x.p):T[L].free;
+function message(){const {c,sum,all,tot}=totals();if(!c.length)return"";const v=id=>$(id).value.trim();
+return [T[L].msgIntro,...c.map(x=>"• "+x.n+": "+pr(x)),"",all?T[L].bunLine+": "+eur(tot)+" ("+eur(sum)+")":T[L].total+": "+eur(tot),"",
+...[["pN","#yn"],["pC","#yc"],["pO","#yo"]].filter(f=>v(f[1])).map(f=>T[L][f[0]]+": "+v(f[1])),"",T[L].msgEnd].join("\n").replace(/\n{3,}/g,"\n\n")}
+function syncMsg(){const m=message();$("#msg").value=m;if(WA){$("#wa").hidden=false;$("#wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(m)}}
+function renderCart(){const {c,sum,all,tot}=totals();
+$("#cart").hidden=!c.length;$("#tot").textContent=eur(tot);$("#cnt").textContent="· "+T[L].items(c.length);
+$("#bunD").textContent=T[L].bunD(eur(FULL));$("#bunB").textContent=all?T[L].bunOn+" ✓":T[L].bunB;
+$("#reqEmpty").hidden=c.length>0;$("#reqFull").hidden=!c.length;
+$("#list").innerHTML=c.map(x=>`<li><span>${esc(x.n)}</span><b>${esc(pr(x))}</b><button type="button" data-rm="${x.id}" aria-label="${esc(T[L].rm+": "+x.n)}">✕</button></li>`).join("");
+$("#sumL").textContent=all?T[L].bunLine:T[L].total;$("#sumV").innerHTML=(all?`<s>${eur(sum)}</s> `:"")+eur(tot);
+$("#hint").hidden=all||sum<700;$("#hint").textContent=T[L].bunHint;
+$("#stat").textContent="";syncMsg()}
+
+let lib;const loadPdf=()=>lib||(lib=new Promise((ok,no)=>{const e=document.createElement("script");e.src="js/jspdf.umd.min.js";e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no(new Error("jspdf"))};document.head.append(e)}));
+const thumb=ph=>new Promise(ok=>{if(!ph)return ok(null);const im=new Image();im.onload=()=>{const k=180,c=document.createElement("canvas");c.width=c.height=k;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,k,k);
+const r=(COVER.has(ph)?Math.max:Math.min)(k/im.width,k/im.height);g.drawImage(im,(k-im.width*r)/2,(k-im.height*r)/2,im.width*r,im.height*r);try{ok(c.toDataURL("image/jpeg",.8))}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src="img/muebles/"+ph+".jpg"});
+async function makePdf(){const t=T[L],{c,sum,all,tot}=totals(),J=await loadPdf(),pics=await Promise.all(c.map(x=>thumb(x.ph)));
+const d=new J({unit:"mm",format:"a4"}),X=18,R=192;let y=22;
+// The built-in PDF font covers Western European characters only.
+const cl=x=>x.replace(/[^\n\x20-\x7e\xa0-\xff€–—‘’“”„•…]/g,"?");
+const txt=(x,a,b,o)=>d.text(cl(x),a,b,o),need=h=>{if(y+h>278){d.addPage();y=20}};
+d.setFont("helvetica","bold").setFontSize(20).setTextColor(27,34,38);txt(t.pT,X,y);
+d.setFont("helvetica","normal").setFontSize(11).setTextColor(91,102,108);y+=7;txt("Degnerstraße 20, 13053 Berlin",X,y);
+y+=9;d.setTextColor(27,34,38);
+for(const [k,v] of [[t.pD,new Date().toLocaleDateString(L==="en"?"en-GB":L)],[t.pN,$("#yn").value.trim()],[t.pC,$("#yc").value.trim()],[t.pO,$("#yo").value.trim()]])if(v){const ls=d.splitTextToSize(cl(v),R-X-32);
+for(let n=0;n<ls.length;n++){need(6);if(!n){d.setFont("helvetica","bold");txt(k,X,y);d.setFont("helvetica","normal")}d.text(ls[n],X+32,y);y+=5.5}}
+y+=4;const head=()=>{d.setFillColor(62,85,99).rect(X,y,R-X,8,"F");d.setTextColor(255).setFont("helvetica","bold").setFontSize(10);txt(t.pI,X+3,y+5.5);txt(t.pP,R-3,y+5.5,{align:"right"});d.setTextColor(27,34,38).setFont("helvetica","normal").setFontSize(11);y+=8};head();
+c.forEach((x,i)=>{if(y+15>278){d.addPage();y=18;head()}
+if(pics[i])d.addImage(pics[i],"JPEG",X+1,y+1,13,13);d.text(d.splitTextToSize(cl(x.n),118).slice(0,2),X+18,y+8);txt(pr(x),R-3,y+8,{align:"right"});d.setDrawColor(227,230,232).line(X,y+15,R,y+15);y+=15});
+need(26);y+=9;if(all){d.setTextColor(91,102,108);txt(t.total,X+3,y);txt(eur(sum),R-3,y,{align:"right"});y+=8;d.setTextColor(27,34,38)}
+d.setFont("helvetica","bold").setFontSize(15);txt(all?t.bunLine:t.total,X+3,y);txt(eur(tot),R-3,y,{align:"right"});
+y+=9;d.setFont("helvetica","normal").setFontSize(9).setTextColor(91,102,108);txt(t.pF,X+3,y);
+d.save("Degnerstrasse-20-"+t.pT.replace(/[^A-Za-z]+/g,"-").replace("M-bel","Moebel")+".pdf")}
+
+function render(){document.documentElement.lang=L;
+document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+document.querySelectorAll("[data-t]").forEach(e=>{const v=T[L][e.dataset.t];if(typeof v==="string")e.textContent=v});
+$("#facts").innerHTML=FACTS.map(f=>`<div><span>${esc(f[1][L])}</span><strong>${esc(typeof f[2]==="string"?(L==="en"?f[2]:f[2].replace(",","#").replace(".",",").replace("#",".")):f[2][L])}</strong></div>`).join("");
+$("#gal").innerHTML=GAL.map(g=>`<figure><img src="img/fotos/${g[0]}.jpg" alt="${esc(g[1][L])}" loading="lazy" data-z><figcaption>${esc(g[1][L])}</figcaption></figure>`).join("");
+$("#det").innerHTML=DET[L].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("");
+$("#feat").innerHTML=FEAT[L].map(x=>`<li>${esc(x)}</li>`).join("");
+$("#steps").innerHTML=STEPS[L].map(x=>`<li>${esc(x)}</li>`).join("");
+$("#docs").innerHTML=DOCS[L].map(x=>`<li>${esc(x)}</li>`).join("");
+$("#copied").textContent="";$("#yo").placeholder=T[L].phO;renderRoom();renderFurn();}
+
+$("#svg").innerHTML=ROOMS.map(r=>`<polygon points="${r.pts}" data-k="${r.k}" tabindex="0"><title>${r.k}</title></polygon>`).join("");
+document.addEventListener("click",e=>{const t=e.target;
+if(t.closest(".lang button")){L=t.closest("button").dataset.l;store.set("lang",L);render();return}
+const poly=t.closest("polygon,[data-r]");if(poly){cur=poly.dataset.k||poly.dataset.r;renderRoom();return}
+const f=t.closest("[data-f]");if(f){filt=f.dataset.f;renderFurn();return}
+if(t.matches("img[data-z]")){$("#lb img").src=t.src;$("#lb").classList.add("on");return}
+if(t.closest("#lbx")||t.id==="lb"){$("#lb").classList.remove("on");return}
+const save=()=>{store.set("sel",[...sel]);renderFurn()};
+if(t.closest("#clear")){sel.clear();save();return}
+if(t.closest("#bunB")){const all=SALE.every(i=>sel.has(i[0]));SALE.forEach(i=>all?sel.delete(i[0]):sel.add(i[0]));save();return}
+const rm=t.closest("[data-rm]");if(rm){sel.delete(rm.dataset.rm);save();return}
+if(t.closest("#msgBtn")){$("#request").scrollIntoView({block:"start"});return}
+if(t.closest("#pdf")){const b=$("#pdf");b.disabled=true;$("#stat").textContent=T[L].pdfing;makePdf().then(()=>T[L].pdfOk,e=>{console.error(e);return T[L].pdfNo}).then(m=>{b.disabled=false;$("#stat").textContent=m});return}
+if(t.closest("#copy")){navigator.clipboard.writeText($("#msg").value).then(()=>$("#copied").textContent=T[L].copiedOk,()=>{$("#msg").select();$("#copied").textContent=T[L].copiedNo});return}
+});
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
+e.target.checked?sel.add(id):sel.delete(id);store.set("sel",[...sel]);e.target.closest(".item").classList.toggle("sel",e.target.checked);renderCart();});
+["#yn","#yc","#yo"].forEach(i=>$(i).addEventListener("input",syncMsg));$("#form").addEventListener("submit",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").classList.remove("on");
+if((e.key==="Enter"||e.key===" ")&&e.target.matches("polygon")){e.preventDefault();cur=e.target.dataset.k;renderRoom()}});
+const step=d=>{const g=$("#gal");g.scrollBy({left:d*(g.firstElementChild.offsetWidth+12),behavior:"smooth"})};
+$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+$("#gal").addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});$("#gal").tabIndex=0;
+render();
+}
+</script>
+</body>
+</html>

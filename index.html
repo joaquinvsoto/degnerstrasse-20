@@ -378,9 +378,10 @@ const GAL=[["sala-sofa",{en:"Living room with sofa corner",de:"Wohnzimmer mit So
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const nav=(navigator.language||"en").slice(0,2);
+// First language of the visitor's browser that we have; English otherwise. A language picked by hand wins.
+const nav=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]).map(l=>l.slice(0,2).toLowerCase()).find(l=>["en","de","es"].includes(l))||"en";
 const ONLY=document.documentElement.classList.contains("only");
-let L=store.get("lang",["en","de","es"].includes(nav)?nav:"de");
+let L=store.get("lang",nav);if(!T[L])L=nav;
 let sel=new Set(store.get("sel",[]).filter(id=>[...SALE,...FREE].some(i=>i[0]===id)));let filt="all";let cur="living";
 const eur=v=>v.toLocaleString(L==="en"?"en-GB":"de-DE")+" €";
 const price=v=>v===null?`<span style="font-size:16px">${esc(T[L].onReq)}</span>`:eur(v)+(L==="de"?" <small>VB</small>":"");

@@ -213,7 +213,7 @@ dialog{border:0;padding:0;color:inherit}html:has(dialog[open]){overflow:hidden}
 <dialog id="pd" aria-labelledby="pdT"><button class="rnd" id="pdx">✕</button><div class="pdg"><div class="shots"><div class="stage"><div class="track" id="track"></div><button class="rnd pv" id="pdp">‹</button><button class="rnd nx" id="pdn">›</button><p><span id="pdk"></span><span id="pdc"></span></p></div><div class="ths" id="ths"></div></div><div class="inf" id="inf"></div></div></dialog>
 <dialog id="lb"><div class="vp"><img alt="" draggable="false"></div><span id="lbc"></span><button class="rnd" id="lbp">‹</button><button class="rnd" id="lbn">›</button><div class="zb"><button class="rnd" id="lbo">−</button><output id="lbz">100%</output><button class="rnd" id="lbi">+</button></div><button class="rnd" id="lbx">✕</button></dialog>
 
-<script src="js/details.js?v=16"></script>
+<script src="js/details.js?v=17"></script>
 <script>
 {
 const T={
@@ -334,7 +334,7 @@ const SALE=[
 ["sillanegra","living",20,"silla-negra",{en:"Black office chair",de:"Schwarzer Bürostuhl",es:"Silla de escritorio negra"}],
 ["estanterias","living",15,"estanterias",{en:"IKEA LACK wall shelves, white",de:"IKEA LACK Wandregale, weiß",es:"Estanterías de pared IKEA LACK, blancas"},2],
 ["azules","living",25,"cortinas-azules",{en:"IKEA curtains, blue",de:"IKEA Vorhänge, blau",es:"Cortinas azules IKEA"},4],
-["blancas","living",15,"cortinas-blancas",{en:"Sheer white curtains",de:"Weiße, transparente Gardinen",es:"Cortinas blancas translúcidas"},7],
+["blancas","living",15,"cortinas-blancas",{en:"Sheer white curtains",de:"Weiße, transparente Gardinen",es:"Cortinas blancas translúcidas"},6],
 ["florero","living",10,"florero",{en:"White floor vase with dried flowers",de:"Weiße Bodenvase mit Trockenblumen",es:"Florero blanco con flores secas"}],
 ["vasos","kitchen",5,"vasos-vidrio",{en:"Glasses",de:"Gläser",es:"Vasos"}],
 ["batidora","kitchen",15,"batidora",{en:"Braun hand blender",de:"Braun Stabmixer",es:"Batidora de mano Braun"}],
@@ -363,7 +363,7 @@ const FREE=[
 ["arenero","bath","arenero",{en:"Covered cat litter box with mat & scoop",de:"Katzentoilette mit Haube, Matte & Schaufel",es:"Arenero cerrado para gato, con tapete y pala"}],
 ["orgducha","bath","vesken",{en:"IKEA VESKEN shower caddy on wheels",de:"IKEA VESKEN Rollwagen für die Dusche",es:"Organizador de regadera IKEA VESKEN, con ruedas"}],
 ["escurre","kitchen","stamling",{en:"IKEA STÄMLING dish rack",de:"IKEA STÄMLING Abtropfgestell",es:"Escurreplatos IKEA STÄMLING"}],
-["orgcep","bath","",{en:"Storage organisers",de:"Aufbewahrungs-Organizer",es:"Organizadores"}],
+["orgcep","bath","organizador-bano",{en:"Bathroom organisers",de:"Bad-Organizer",es:"Organizadores de baño"}],
 ["aspiradora","store","aspiradora",{en:"Vacuum cleaner",de:"Staubsauger",es:"Aspiradora"}],
 ["calchica","plants","",{en:"Small calatheas",de:"Kleine Calatheas",es:"Calatheas chicas"}],
 ["floral","plants","",{en:"Flowering plant",de:"Blühpflanze",es:"Planta con flor"}]];
@@ -372,7 +372,7 @@ const BUNDLE=900;
 // WhatsApp number that receives requests: digits only with country code, e.g. "4915112345678". Empty = button hidden.
 const WA="525527609076";
 // Real photos with a background fill the tile; the rest sit on white.
-const COVER=new Set(["g/mesa-comedor-2","g/tv-2","cortinas-flores","lampara-pie","escritorio-ajustable-solo","bascula-digital","mesas-centro","escritorio-peq-solo","silla-negra","cortinas-azules","cortinas-blancas","florero","zapatera","vasos-vidrio","calathea","monstera","pilea","helecho","sofa","alfombra","arenero"]);
+const COVER=new Set(["organizador-bano","g/mesa-comedor-2","g/tv-2","cortinas-flores","lampara-pie","escritorio-ajustable-solo","bascula-digital","mesas-centro","escritorio-peq-solo","silla-negra","cortinas-azules","cortinas-blancas","florero","zapatera","vasos-vidrio","calathea","monstera","pilea","helecho","sofa","alfombra","arenero"]);
 // Manufacturer/shop pictures rather than our own photo.
 const STOCK=new Set(["cama","closet","espejo-lupa","banquito","lampara-sala","tocadiscos","sillas-comedor","estanterias","batidora","bonito","stamling","vesken","lampara-escritorio","g/lampara-escritorio-2"]);
 const GAL=[["sala-sofa",{en:"Living room with sofa corner",de:"Wohnzimmer mit Sofaecke",es:"Sala con sofá"}],["sala-bife",{en:"Living room towards the window",de:"Wohnzimmer Richtung Fenster",es:"Sala hacia el ventanal"}],["comedor",{en:"Dining area",de:"Essbereich",es:"Comedor"}],["escritorio",{en:"Work corner by the window",de:"Arbeitsecke am Fenster",es:"Rincón de trabajo junto al ventanal"}],["cocina",{en:"Fitted kitchen",de:"Einbauküche",es:"Cocina integral"}],["cocina-2",{en:"Kitchen with dishwasher and oven",de:"Küche mit Geschirrspüler und Backofen",es:"Cocina con lavavajillas y horno"}],["dormitorio",{en:"Bedroom",de:"Schlafzimmer",es:"Recámara"}],["dormitorio-2",{en:"Bedroom with floor-to-ceiling window",de:"Schlafzimmer mit bodentiefem Fenster",es:"Recámara con ventanal"}],["bano",{en:"Bathroom with walk-in shower",de:"Bad mit bodengleicher Dusche",es:"Baño con regadera a ras de piso"}],["bano-2",{en:"Washbasin and mirror cabinet",de:"Waschbecken und Spiegelschrank",es:"Lavabo y gabinete con espejo"}],["recibidor",{en:"Hall and entrance door",de:"Flur und Eingangstür",es:"Recibidor y puerta de entrada"}],["recibidor-2",{en:"Hall",de:"Flur",es:"Recibidor"}],["terraza",{en:"Private terrace",de:"Eigene Terrasse",es:"Terraza propia"}],["exterior",{en:"Terrace and garden from outside",de:"Terrasse und Garten von außen",es:"Terraza y jardín desde afuera"}],["almacen",{en:"Storage room",de:"Abstellraum",es:"Bodega"}]];

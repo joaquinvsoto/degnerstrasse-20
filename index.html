@@ -74,6 +74,9 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .docs{padding-left:20px;margin:0}.docs li{margin-bottom:6px}
 .note{font-size:14px;color:var(--mute);border-left:3px solid var(--oak);padding:4px 0 4px 12px;margin-top:16px}
 .dark{background:var(--slateBg);color:#fff}.dark .lead{color:#d5e0e6}
+.find{position:relative;max-width:520px;margin-bottom:12px}.find input{width:100%;box-sizing:border-box;font:16px/1.4 Inter,sans-serif;border:1px solid var(--line);border-radius:999px;padding:13px 52px 13px 46px;background:var(--card);color:var(--ink);appearance:none;-webkit-appearance:none}.find input::placeholder{color:var(--mute);opacity:1}.find input::-webkit-search-cancel-button{display:none}
+.find svg{position:absolute;left:17px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;pointer-events:none}.find button{all:unset;cursor:pointer;position:absolute;right:3px;top:50%;width:44px;height:44px;margin-top:-22px;text-align:center;border-radius:50%;color:var(--mute)}.find button[hidden]{display:none}.find button:focus-visible{outline:3px solid var(--oak);outline-offset:-4px}
+#qn{margin:0 0 18px;color:var(--mute);font-size:15px}#qn:empty{margin:0}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .item{background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
@@ -190,10 +193,12 @@ dialog{border:0;padding:0;color:inherit}html:has(dialog[open]){overflow:hidden}
 <section class="band" id="furniture"><div class="wrap">
 <h2 data-t="furnH"></h2><p class="lead" data-t="furnLead"></p>
 <div class="bundle"><div><strong data-t="bunT"></strong><span id="bunD"></span></div><button class="btn" id="bunB"></button></div>
+<div class="find" role="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button type="button" id="qx" hidden>✕</button></div>
 <div class="filters" id="filters"></div>
+<p id="qn" role="status"></p>
 <div class="grid" id="grid"></div>
-<h3 style="margin:40px 0 6px" data-t="freeH"></h3><p class="lead" data-t="freeLead"></p>
-<div class="grid free" id="free"></div>
+<div id="freeW"><h3 style="margin:40px 0 6px" data-t="freeH"></h3><p class="lead" data-t="freeLead"></p>
+<div class="grid free" id="free"></div></div>
 <div class="cart" id="cart"><div class="grow" aria-live="polite"><strong id="tot">0 €</strong> <span id="cnt"></span></div>
 <button class="btn" id="clear" data-t="clear"></button><button class="btn solid" id="msgBtn" data-t="msgBtn"></button></div>
 <div class="req" id="request"><h3 data-t="reqH"></h3><p id="reqEmpty" data-t="reqEmpty"></p>
@@ -228,6 +233,7 @@ applyLead:"We are relocating abroad for work, so the property management (Hausve
 stepsH:"The process",docsH:"Documents the property management asks for",
 docsNote:"The management will send the official self-disclosure form and information sheet; we will pass them on to you. The list above is the usual set in Berlin, the information sheet is binding.",
 furnH:"Furniture & household items for sale",furnLead:"Buying furniture is optional and not a condition for the apartment. As the next tenant you can take over pieces so they stay in place; anyone else is welcome to buy and pick up. Prices are negotiable. Tick what you want, then download your list as a PDF or send us your request.",
+qPh:"Search, e.g. lamp, table",qL:"Search the items",qX:"Clear search",qN:n=>n===1?"1 item found":n+" items found",q0:q=>"Nothing found for “"+q+"”. Try another word or clear the search.",
 all:"All",freeH:"Free to a good home",freeLead:"These items are free for whoever takes them away.",
 sel:"Selected:",clear:"Clear",msgBtn:"See my list",reqH:"Your request",reqEmpty:"You haven't picked anything yet. Tick “I want this” on the items above.",reqLead:"Check your list, then download it as a PDF or send it to us. Nothing is binding: we confirm availability and pick-up with you.",
 bunT:"Take all the furniture for 1,000 €",bunD:s=>"Everything for sale on this list, instead of "+s+" separately.",bunB:"Select everything",bunOn:"Everything selected",bunHint:"For 1,000 € you can take everything on the sale list.",bunLine:"Offer for everything",total:"Total",
@@ -250,6 +256,7 @@ applyLead:"Wir ziehen beruflich ins Ausland. Die Hausverwaltung sucht deshalb ei
 stepsH:"Ablauf",docsH:"Unterlagen, die die Hausverwaltung verlangt",
 docsNote:"Die offizielle Selbstauskunft und das Merkblatt der Hausverwaltung leiten wir dir weiter. Die Liste oben ist der in Berlin übliche Umfang, verbindlich ist das Merkblatt.",
 furnH:"Möbel & Haushaltsgegenstände zu verkaufen",furnLead:"Der Möbelkauf ist freiwillig und keine Bedingung für die Wohnung. Als Nachmieter kannst du Stücke übernehmen, sie bleiben dann einfach stehen; alle anderen können kaufen und abholen. Preise VB. Hake an, was du möchtest, und lade deine Liste als PDF herunter oder schick uns deine Anfrage.",
+qPh:"Suchen, z. B. Lampe, Tisch",qL:"Artikel suchen",qX:"Suche löschen",qN:n=>n===1?"1 Artikel gefunden":n+" Artikel gefunden",q0:q=>"Nichts gefunden für „"+q+"“. Versuch es mit einem anderen Wort oder lösch die Suche.",
 all:"Alle",freeH:"Zu verschenken",freeLead:"Diese Dinge gibt es gratis für Selbstabholer.",
 sel:"Ausgewählt:",clear:"Leeren",msgBtn:"Meine Liste",reqH:"Deine Anfrage",reqEmpty:"Du hast noch nichts ausgewählt. Hake oben bei den Artikeln „Möchte ich“ an.",reqLead:"Prüfe deine Liste und lade sie als PDF herunter oder schick sie uns. Alles unverbindlich: Verfügbarkeit und Abholung klären wir mit dir.",
 bunT:"Alle Möbel zusammen für 1.000 €",bunD:s=>"Alles, was auf dieser Liste zum Verkauf steht, statt einzeln "+s+".",bunB:"Alles auswählen",bunOn:"Alles ausgewählt",bunHint:"Für 1.000 € bekommst du alles von der Verkaufsliste.",bunLine:"Angebot für alles",total:"Summe",
@@ -272,6 +279,7 @@ applyLead:"Nos mudamos al extranjero por trabajo, así que la administración (H
 stepsH:"El proceso",docsH:"Documentos que pide la administración",
 docsNote:"La administración nos envía el formulario oficial de autodeclaración y la hoja informativa; te los reenviamos. La lista de arriba es la habitual en Berlín; lo que vale es la hoja informativa.",
 furnH:"Muebles y artículos del hogar en venta",furnLead:"Comprar muebles es opcional y no es condición para rentar el depa. Si eres el próximo inquilino puedes quedarte con lo que quieras y se queda en su lugar; cualquier otra persona puede comprar y recoger. Precios negociables. Marca lo que quieres y descarga tu lista en PDF o mándanos tu solicitud.",
+qPh:"Buscar: lámpara, mesa…",qL:"Buscar artículos",qX:"Borrar búsqueda",qN:n=>n===1?"1 artículo encontrado":n+" artículos encontrados",q0:q=>"No encontramos nada con “"+q+"”. Prueba con otra palabra o borra la búsqueda.",
 all:"Todo",freeH:"Se regala",freeLead:"Estas cosas son gratis para quien las recoja.",
 sel:"Seleccionado:",clear:"Limpiar",msgBtn:"Ver mi lista",reqH:"Tu solicitud",reqEmpty:"Todavía no eliges nada. Marca «Lo quiero» en los artículos de arriba.",reqLead:"Revisa tu lista y descárgala en PDF o mándanosla. No te compromete a nada: confirmamos contigo disponibilidad y entrega.",
 bunT:"Llévate todos los muebles por 1.000 €",bunD:s=>"Todo lo que está en venta en esta lista, en lugar de "+s+" por separado.",bunB:"Seleccionar todo",bunOn:"Todo seleccionado",bunHint:"Por 1.000 € te llevas todo lo que está en venta.",bunLine:"Oferta por todo",total:"Total",
@@ -410,10 +418,23 @@ return `<article class="item${on?" sel":""}"><div class="ph">${ph?`<img src="${s
 <div class="b"><div class="t"><button data-open="${id}">${esc(n[L])}</button></div><div class="r">${esc(RN[room][L])}${q>1?" · "+esc(T[L].pcs(q)):""}</div><button class="more" data-open="${id}" aria-label="${esc(T[L].more+": "+n[L])}">${esc(T[L].more)}</button><div class="p">${free?esc(T[L].free):price(p)}</div>
 <label><input type="checkbox" id="c-${id}" data-id="${id}" ${on?"checked":""}> ${esc(T[L].want)}</label></div></article>`}
 
-function renderFurn(){const rooms=["all",...Object.keys(RN)];
+const SYN={cama:"double bed doppelbett bettgestell base matrimonial",closet:"armario closet schrank ropero cupboard",caminadora:"cinta correr trotadora running machine laufband ejercicio",escritorio:"mesa table tisch desk",sillaesc:"stuhl stuhle chair",lampesc:"luz light licht",lamptecho:"luz light licht",lampbano:"luz light licht techo ceiling",lampent:"luz light licht techo ceiling",lampcoc:"luz light licht plafon",lampsala:"luz light licht techo ceiling",lamppie:"luz light licht standing",cortinas:"gardinen drapes",azules:"gardinen drapes cortinas",blancas:"vorhange drapes",espejo:"botiquin mirror spiegel",lupa:"makeup maquillaje",estante:"estanteria repisa regal shelves",lavadora:"washer",banquito:"banco stool escalera hocker",bascula:"balanza pesa peso waage scales",bife:"aparador buffet comoda kommode",tv:"tele television pantalla fernseher",mueblet:"tele television fernseher lowboard",mesasc:"mesita",tocadiscos:"estante estanteria repisa vinilos discos",sillastej:"stuhl",sillascom:"stuhl",sillasg:"stuhl",sillanegra:"stuhl",mesacom:"esstisch",escpeq:"mesa table tisch",estanterias:"repisas regal estante",florero:"jarron blumenvase",vasos:"copas trinkglas",arrocera:"olla arroz",batidora:"licuadora mixer blender minipimer purierstab",orgaseo:"organizer",ropero:"armario closet guardarropa schrank",banco:"zapatero zapatos shoes schuhe",perchero:"abrigos gancho hooks haken kleiderhaken",rackalm:"estante repisas regal rack shelf shelves almacen",zapatos:"zapatera zapatero shoes schuhe estante",taladro:"atornillador destornillador herramienta tool werkzeug bohrmaschine screwdriver puntas",multitomas:"extension regleta multicontacto enchufe corriente verlangerungskabel mehrfachsteckdose extension cord socket",tendedero:"secar ropa waschestander",sofa:"sillon couch",alfombra:"tapete carpet",cuadro:"picture pintura marco rahmen",masaje:"massage",colchon:"cama bed bett",cesto:"canasta canasto lavanderia hamper",arenero:"gato cat katze katzenklo",orgducha:"ducha shower dusche organizer carrito",escurre:"platos escurridor abtropf geschirr dishes",orgcep:"organizer cepillo canastas",aspiradora:"hoover sauger",calathea:"plant",monstera:"plant"};
+const norm=x=>x.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,""),words=x=>norm(x).split(/[^a-z0-9]+/).filter(Boolean);
+const IDX={};[...SALE.map(i=>[i[0],i[1],i[4]]),...FREE.map(i=>[i[0],i[1],i[3]])].forEach(([id,room,n])=>IDX[id]={w:words([n.en,n.de,n.es,SYN[id]||"",room==="plants"?"plant pflanze planta":""].join(" ")),r:words(Object.values(RN[room]).join(" "))});
+const STOP=new Set("de del la el los las un una para con en the a for with of und mit fur der die das".split(" "));
+let qv="";
+// Word starts always match; longer terms also match inside German compounds (Deckenlampe). Plural endings are ignored.
+function hit(id){const x=IDX[id];return words(qv).filter((k,i,a)=>!STOP.has(k)||a.length===1).every(k=>{
+const v=[k,...[/[sne]$/,/e[sn]$/].map(e=>k.replace(e,""))].filter((y,i)=>!i||y.length>3);
+return x.w.some(w=>v.some(y=>w.startsWith(y)||y.length>4&&w.includes(y)))||k.length>2&&x.r.some(w=>w===k||k.length>3&&w.startsWith(k))})}
+const shown=i=>(filt==="all"||i[1]===filt)&&(!qv||hit(i[0]));
+function renderFurn(){const t=T[L],nS=SALE.filter(shown).length,nF=FREE.filter(shown).length;
+$("#q").placeholder=t.qPh;$("#q").setAttribute("aria-label",t.qL);$("#qx").setAttribute("aria-label",t.qX);$("#qx").hidden=!$("#q").value;
+$("#qn").textContent=!qv?"":nS+nF?t.qN(nS+nF):t.q0(qv);$("#freeW").hidden=!!qv&&!nF;
+const rooms=["all",...Object.keys(RN)];
 $("#filters").innerHTML=rooms.map(r=>`<button class="chip" data-f="${r}" aria-pressed="${r===filt}">${esc(r==="all"?T[L].all:RN[r][L])}</button>`).join("");
-$("#grid").innerHTML=SALE.filter(i=>filt==="all"||i[1]===filt).map(i=>card(i,false)).join("");
-$("#free").innerHTML=FREE.filter(i=>filt==="all"||i[1]===filt).map(i=>card(i,true)).join("")||`<p class="lead">—</p>`;
+$("#grid").innerHTML=SALE.filter(shown).map(i=>card(i,false)).join("");
+$("#free").innerHTML=FREE.filter(shown).map(i=>card(i,true)).join("")||`<p class="lead">—</p>`;
 renderCart();}
 
 function chosen(){return [...SALE.filter(i=>sel.has(i[0])).map(i=>({id:i[0],n:nm(i[4],i[5]),p:i[2],ph:i[3]})),...FREE.filter(i=>sel.has(i[0])).map(i=>({id:i[0],n:nm(i[3],i[4]),p:0,ph:i[2]}))]}
@@ -539,6 +560,9 @@ if(t.closest("#copy")){navigator.clipboard.writeText($("#msg").value).then(()=>$
 });
 document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
 e.target.checked?sel.add(id):sel.delete(id);store.set("sel",[...sel]);e.target.closest(".item").classList.toggle("sel",e.target.checked);renderCart();});
+$("#q").addEventListener("input",()=>{const v=$("#q").value.trim();if(v&&!qv)filt="all";qv=v;renderFurn()});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("#qx").addEventListener("click",()=>{$("#q").value=qv="";renderFurn();$("#q").focus()});
 ["#yn","#yc","#yo"].forEach(i=>$(i).addEventListener("input",syncMsg));$("#form").addEventListener("submit",e=>e.preventDefault());
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("polygon")){e.preventDefault();cur=e.target.dataset.k;renderRoom()}});
 const step=d=>{const g=$("#gal");g.scrollBy({left:d*(g.firstElementChild.offsetWidth+12),behavior:"smooth"})};

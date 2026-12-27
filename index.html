@@ -213,7 +213,7 @@ dialog{border:0;padding:0;color:inherit}html:has(dialog[open]){overflow:hidden}
 <dialog id="pd" aria-labelledby="pdT"><button class="rnd" id="pdx">✕</button><div class="pdg"><div class="shots"><div class="stage"><div class="track" id="track"></div><button class="rnd pv" id="pdp">‹</button><button class="rnd nx" id="pdn">›</button><p><span id="pdk"></span><span id="pdc"></span></p></div><div class="ths" id="ths"></div></div><div class="inf" id="inf"></div></div></dialog>
 <dialog id="lb"><div class="vp"><img alt="" draggable="false"></div><span id="lbc"></span><button class="rnd" id="lbp">‹</button><button class="rnd" id="lbn">›</button><div class="zb"><button class="rnd" id="lbo">−</button><output id="lbz">100%</output><button class="rnd" id="lbi">+</button></div><button class="rnd" id="lbx">✕</button></dialog>
 
-<script src="js/details.js?v=4"></script>
+<script src="js/details.js?v=5"></script>
 <script>
 {
 const T={
@@ -311,7 +311,7 @@ const SALE=[
 ["caminadora","bed",100,"caminadora",{en:"Home Fitness Code treadmill",de:"Laufband Home Fitness Code",es:"Caminadora Home Fitness Code"}],
 ["escritorio","bed",50,"escritorio",{en:"Height-adjustable desk",de:"Höhenverstellbarer Schreibtisch",es:"Escritorio de altura ajustable"}],
 ["sillaesc","bed",35,"silla-ajustable",{en:"Ergonomic office chair, light blue",de:"Ergonomischer Bürostuhl, hellblau",es:"Silla ergonómica de escritorio, azul claro"}],
-["lampesc","bed",5,"",{en:"Desk lamp",de:"Schreibtischlampe",es:"Lámpara de escritorio"}],
+["lampesc","bed",5,"lampara-escritorio",{en:"Desk lamp",de:"Schreibtischlampe",es:"Lámpara de escritorio"}],
 ["lamptecho","bed",5,"lampara-techo",{en:"Ceiling lamp",de:"Deckenlampe",es:"Lámpara de techo"}],
 ["cortinas","bed",30,"cortinas-flores",{en:"Floral curtains",de:"Vorhänge mit Blumenmuster",es:"Cortinas floreadas"},2],
 ["espejo","bath",20,"gabinete-espejo",{en:"Bathroom mirror cabinet with lights",de:"Bad-Spiegelschrank mit Beleuchtung",es:"Gabinete de baño con espejo y luces"}],
@@ -373,7 +373,7 @@ const WA="525527609076";
 // Real photos with a background fill the tile; the rest sit on white.
 const COVER=new Set(["cortinas-flores","lampara-pie","escritorio","mesas-centro","escritorio-peq","silla-negra","cortinas-azules","cortinas-blancas","florero","zapatera","vasos-vidrio","calathea","monstera","pilea","helecho","sofa","alfombra","arenero"]);
 // Manufacturer/shop pictures rather than our own photo.
-const STOCK=new Set(["cama","closet","espejo-lupa","banquito","lampara-sala","tocadiscos","sillas-comedor","estanterias","batidora",...[1,2,3,4,5,6].map(i=>"g/silla-producto-"+i)]);
+const STOCK=new Set(["cama","closet","espejo-lupa","banquito","lampara-sala","tocadiscos","sillas-comedor","estanterias","batidora","lampara-escritorio","g/lampara-escritorio-2"]);
 const GAL=[["sala-sofa",{en:"Living room with sofa corner",de:"Wohnzimmer mit Sofaecke",es:"Sala con sofá"}],["sala-bife",{en:"Living room towards the window",de:"Wohnzimmer Richtung Fenster",es:"Sala hacia el ventanal"}],["comedor",{en:"Dining area",de:"Essbereich",es:"Comedor"}],["escritorio",{en:"Work corner by the window",de:"Arbeitsecke am Fenster",es:"Rincón de trabajo junto al ventanal"}],["cocina",{en:"Fitted kitchen",de:"Einbauküche",es:"Cocina integral"}],["cocina-2",{en:"Kitchen with dishwasher and oven",de:"Küche mit Geschirrspüler und Backofen",es:"Cocina con lavavajillas y horno"}],["dormitorio",{en:"Bedroom",de:"Schlafzimmer",es:"Recámara"}],["dormitorio-2",{en:"Bedroom with floor-to-ceiling window",de:"Schlafzimmer mit bodentiefem Fenster",es:"Recámara con ventanal"}],["bano",{en:"Bathroom with walk-in shower",de:"Bad mit bodengleicher Dusche",es:"Baño con regadera a ras de piso"}],["bano-2",{en:"Washbasin and mirror cabinet",de:"Waschbecken und Spiegelschrank",es:"Lavabo y gabinete con espejo"}],["recibidor",{en:"Hall and entrance door",de:"Flur und Eingangstür",es:"Recibidor y puerta de entrada"}],["recibidor-2",{en:"Hall",de:"Flur",es:"Recibidor"}],["terraza",{en:"Private terrace",de:"Eigene Terrasse",es:"Terraza propia"}],["exterior",{en:"Terrace and garden from outside",de:"Terrasse und Garten von außen",es:"Terraza y jardín desde afuera"}],["almacen",{en:"Storage room",de:"Abstellraum",es:"Bodega"}]];
 
 const $=s=>document.querySelector(s);
@@ -429,7 +429,7 @@ $("#stat").textContent="";syncMsg()}
 const pd=$("#pd"),lb=$("#lb"),track=$("#track");let pid=null,pics=[],pi=0;
 const find=id=>{const a=SALE.find(i=>i[0]===id);if(a)return{id,room:a[1],p:a[2],ph:a[3],n:a[4],q:a[5]||1};const f=FREE.find(i=>i[0]===id);return f&&{id,room:f[1],p:0,ph:f[2],n:f[3],q:f[4]||1}};
 function drawAct(){const on=sel.has(pid),b=$("#pdw");b.textContent=on?T[L].added:T[L].add;b.setAttribute("aria-pressed",on);b.classList.toggle("solid",!on)}
-function fillPd(id){const x=find(id),t=T[L],o=INFO[id]||{};pid=id;pi=0;const list=shots(id,x.ph);pics=list.map(k=>({src:src(k),alt:x.n[L],stock:STOCK.has(k)}));
+function fillPd(id){const x=find(id),t=T[L],o=INFO[id]||{};pid=id;pi=0;const list=shots(id,x.ph);pics=list.map(k=>({src:src(k),alt:x.n[L],stock:STOCK.has(k)||k.includes("-producto-")}));
 $("#pdx").ariaLabel=t.close;$("#pdp").ariaLabel=t.pvp;$("#pdn").ariaLabel=t.nxp;
 track.innerHTML=pics.map((k,i)=>`<button data-zi="${i}" aria-label="${esc(t.zin+" "+(i+1))}"><img src="${k.src}" alt="${esc(k.alt)}" ${i?'loading="lazy"':""}></button>`).join("")||`<span class="np">${esc(t.nophoto)}</span>`;
 $("#ths").innerHTML=pics.length>1?pics.map((k,i)=>`<button data-th="${i}" aria-label="${i+1}"><img src="${k.src}" alt="" loading="lazy"></button>`).join(""):"";

@@ -213,7 +213,7 @@ dialog{border:0;padding:0;color:inherit}html:has(dialog[open]){overflow:hidden}
 <dialog id="pd" aria-labelledby="pdT"><button class="rnd" id="pdx">✕</button><div class="pdg"><div class="shots"><div class="stage"><div class="track" id="track"></div><button class="rnd pv" id="pdp">‹</button><button class="rnd nx" id="pdn">›</button><p><span id="pdk"></span><span id="pdc"></span></p></div><div class="ths" id="ths"></div></div><div class="inf" id="inf"></div></div></dialog>
 <dialog id="lb"><div class="vp"><img alt="" draggable="false"></div><span id="lbc"></span><button class="rnd" id="lbp">‹</button><button class="rnd" id="lbn">›</button><div class="zb"><button class="rnd" id="lbo">−</button><output id="lbz">100%</output><button class="rnd" id="lbi">+</button></div><button class="rnd" id="lbx">✕</button></dialog>
 
-<script src="js/details.js?v=23"></script>
+<script src="js/details.js?v=24"></script>
 <script>
 {
 const T={
@@ -317,6 +317,7 @@ const SALE=[
 ["espejo","bath",20,"gabinete-espejo",{en:"Bathroom mirror cabinet with shelves and lights",de:"Bad-Spiegelschrank mit Ablagen und Beleuchtung",es:"Gabinete de baño con espejo, repisas y luces"}],
 ["lupa","bath",5,"espejo-lupa",{en:"IKEA FRÄCK magnifying mirror",de:"IKEA FRÄCK Vergrößerungsspiegel",es:"Espejo de aumento IKEA FRÄCK"}],
 ["estante","bath",25,"estante-bano",{en:"Tall black bathroom shelf",de:"Hohes schwarzes Badregal",es:"Estante alto negro de baño"}],
+["lampbano","bath",5,"lampara-bano",{en:"Pendant lamp (bathroom)",de:"Hängelampe (Bad)",es:"Lámpara colgante (baño)"}],
 ["lavadora","bath",80,"lavadora",{en:"Bauknecht washing machine, 7 kg",de:"Bauknecht Waschmaschine, 7 kg",es:"Lavadora Bauknecht, 7 kg"}],
 ["banquito","bath",2,"banquito",{en:"IKEA FÖRSIKTIG step stool",de:"IKEA FÖRSIKTIG Tritthocker",es:"Banquito escalón IKEA FÖRSIKTIG"}],
 ["bascula","bath",5,"bascula-digital",{en:"Digital scale",de:"Digitale Personenwaage",es:"Báscula digital"}],
@@ -337,14 +338,17 @@ const SALE=[
 ["blancas","living",30,"cortinas-blancas",{en:"Sheer white curtains",de:"Weiße, transparente Gardinen",es:"Cortinas blancas translúcidas"},6],
 ["florero","living",10,"florero",{en:"White floor vase with dried flowers",de:"Weiße Bodenvase mit Trockenblumen",es:"Florero blanco con flores secas"}],
 ["vasos","kitchen",5,"vasos-vidrio",{en:"Glasses",de:"Gläser",es:"Vasos"}],
+["lampcoc","kitchen",5,"lampara-cocina",{en:"Square ceiling lamp (kitchen)",de:"Quadratische Deckenlampe (Küche)",es:"Lámpara de techo cuadrada (cocina)"}],
 ["arrocera","kitchen",10,"arrocera",{en:"Tristar rice cooker, 1.5 l",de:"Tristar Reiskocher, 1,5 l",es:"Arrocera Tristar, 1.5 l"}],
 ["batidora","kitchen",15,"batidora",{en:"Braun hand blender",de:"Braun Stabmixer",es:"Batidora de mano Braun"}],
 ["orgaseo","kitchen",2,"",{en:"Cleaning supplies organiser",de:"Putzmittel-Organizer",es:"Organizador de limpieza"}],
 ["ropero","hall",30,"ropero-entrada",{en:"Hall wardrobe with mirrors & drawers",de:"Garderobenschrank mit Spiegeln & Schubladen",es:"Ropero de entrada con espejos y cajones"}],
 ["banco","hall",5,"zapatera",{en:"Hall shoe cabinet",de:"Schuhschrank für den Flur",es:"Zapatera de entrada"}],
+["lampent","hall",5,"lampara-entrada",{en:"Pendant lamp (hall)",de:"Hängelampe (Flur)",es:"Lámpara colgante (entrada)"}],
 ["perchero","hall",5,"perchero-pared",{en:"Wall coat rack, 3 panels",de:"Wandgarderobe, 3 Paneele",es:"Perchero de pared, 3 paneles"}],
 ["rackalm","store",15,"f/almacen",{en:"Storage shelving unit",de:"Lagerregal",es:"Mueble organizador (estantería)"}],
 ["zapatos","store",5,"bornholm",{en:"JYSK BORNHOLM shoe rack, 4 shelves",de:"JYSK BORNHOLM Schuhregal, 4 Ablagen",es:"Rack de zapatos JYSK BORNHOLM, 4 repisas"}],
+["taladro","store",30,"taladro",{en:"Pure Work cordless drill, with drill bits",de:"Pure Work Akku-Bohrschrauber, mit Bohrern",es:"Taladro inalámbrico Pure Work, con brocas"}],
 ["tendedero","store",5,"",{en:"Clothes drying racks",de:"Wäscheständer",es:"Tendederos"}],
 ["calathea","plants",20,"calathea",{en:"Calathea with pot",de:"Calathea mit Topf",es:"Calathea con maceta"}],
 ["ficusc","plants",10,"ficus-cuarto",{en:"Ficus with pot (bedroom)",de:"Ficus mit Topf (Schlafzimmer)",es:"Ficus con maceta (recámara)"}],
@@ -373,7 +377,7 @@ const BUNDLE=1000;
 // WhatsApp number that receives requests: digits only with country code, e.g. "4915112345678". Empty = button hidden.
 const WA="525527609076";
 // Real photos with a background fill the tile; the rest sit on white.
-const COVER=new Set(["f/almacen","f/dormitorio","organizador-bano","g/mesa-comedor-2","g/tv-2","cortinas-flores","lampara-pie","escritorio-ajustable-solo","bascula-digital","mesas-centro","escritorio-peq-solo","cortinas-azules","cortinas-blancas","florero","zapatera","vasos-vidrio","calathea","monstera","pilea","helecho","sofa","alfombra","arenero"]);
+const COVER=new Set(["lampara-bano","lampara-entrada","lampara-cocina","taladro","f/almacen","f/dormitorio","organizador-bano","g/mesa-comedor-2","g/tv-2","cortinas-flores","lampara-pie","escritorio-ajustable-solo","bascula-digital","mesas-centro","escritorio-peq-solo","cortinas-azules","cortinas-blancas","florero","zapatera","vasos-vidrio","calathea","monstera","pilea","helecho","sofa","alfombra","arenero"]);
 // Manufacturer/shop pictures rather than our own photo.
 const STOCK=new Set(["g/silla-negra-producto-1","bornholm","arrocera","cama","closet","espejo-lupa","banquito","lampara-sala","tocadiscos","sillas-comedor","estanterias","batidora","bonito","stamling","vesken","lampara-escritorio","g/lampara-escritorio-2"]);
 const GAL=[["sala-sofa",{en:"Living room with sofa corner",de:"Wohnzimmer mit Sofaecke",es:"Sala con sofá"}],["sala-bife",{en:"Living room towards the window",de:"Wohnzimmer Richtung Fenster",es:"Sala hacia el ventanal"}],["comedor",{en:"Dining area",de:"Essbereich",es:"Comedor"}],["escritorio",{en:"Work corner by the window",de:"Arbeitsecke am Fenster",es:"Rincón de trabajo junto al ventanal"}],["cocina",{en:"Fitted kitchen",de:"Einbauküche",es:"Cocina integral"}],["cocina-2",{en:"Kitchen with dishwasher and oven",de:"Küche mit Geschirrspüler und Backofen",es:"Cocina con lavavajillas y horno"}],["dormitorio",{en:"Bedroom",de:"Schlafzimmer",es:"Recámara"}],["dormitorio-2",{en:"Bedroom with floor-to-ceiling window",de:"Schlafzimmer mit bodentiefem Fenster",es:"Recámara con ventanal"}],["bano",{en:"Bathroom with walk-in shower",de:"Bad mit bodengleicher Dusche",es:"Baño con regadera a ras de piso"}],["bano-2",{en:"Washbasin and mirror cabinet",de:"Waschbecken und Spiegelschrank",es:"Lavabo y gabinete con espejo"}],["recibidor",{en:"Hall and entrance door",de:"Flur und Eingangstür",es:"Recibidor y puerta de entrada"}],["recibidor-2",{en:"Hall",de:"Flur",es:"Recibidor"}],["terraza",{en:"Private terrace",de:"Eigene Terrasse",es:"Terraza propia"}],["exterior",{en:"Terrace and garden from outside",de:"Terrasse und Garten von außen",es:"Terraza y jardín desde afuera"}],["almacen",{en:"Storage room",de:"Abstellraum",es:"Bodega"}]];

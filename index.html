@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://joaquinvsoto.github.io/degnerstrasse-20/img/fotos/sala-sofa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>if(new URLSearchParams(location.search).has("muebles"))document.documentElement.classList.add("only")</script>
+<script>if(/[?&](furniture|muebles)\b/.test(location.search))document.documentElement.classList.add("only")</script>
 <style>
 /* VOICE: calm, trustworthy, practical — a landlord's exposé, not an ad.
    IDEA: a printed Wohnungs-Exposé: photo, floor plan, facts sheet, then the furniture price list.
@@ -142,7 +142,7 @@ dialog{border:0;padding:0;color:inherit}html:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.planbox polygon{transition:none}}
 @media(max-width:400px){.hero h1{font-size:8.2vw}h2{font-size:7.4vw;hyphens:auto}.btn,.chip{padding-inline:12px}}
 .orig{margin:12px 0 0}.orig a{display:inline-block;padding:10px 0;color:inherit;font-weight:600;text-underline-offset:3px}
-/* ?muebles: furniture-only view, shared as /muebles/ */
+/* ?furniture (or the older ?muebles): furniture-only view, shared as /furniture/, /moebel/ and /muebles/ */
 .only :is(.hero,.hero+section,#photos,#plan,#details,#apply,#contact,.links a:not(.apt)),html:not(.only) .apt{display:none}.only #furniture{padding-top:28px}
 </style>
 </head>

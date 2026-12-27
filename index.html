@@ -212,7 +212,7 @@ dialog{border:0;padding:0;color:inherit}html:has(dialog[open]){overflow:hidden}
 <dialog id="pd" aria-labelledby="pdT"><button class="rnd" id="pdx">✕</button><div class="pdg"><div class="shots"><div class="stage"><div class="track" id="track"></div><button class="rnd pv" id="pdp">‹</button><button class="rnd nx" id="pdn">›</button><p><span id="pdk"></span><span id="pdc"></span></p></div><div class="ths" id="ths"></div></div><div class="inf" id="inf"></div></div></dialog>
 <dialog id="lb"><div class="vp"><img alt="" draggable="false"></div><span id="lbc"></span><button class="rnd" id="lbp">‹</button><button class="rnd" id="lbn">›</button><div class="zb"><button class="rnd" id="lbo">−</button><output id="lbz">100%</output><button class="rnd" id="lbi">+</button></div><button class="rnd" id="lbx">✕</button></dialog>
 
-<script src="js/details.js?v=2"></script>
+<script src="js/details.js?v=3"></script>
 <script>
 {
 const T={
@@ -313,7 +313,7 @@ const SALE=[
 ["lampesc","bed",5,"",{en:"Desk lamp",de:"Schreibtischlampe",es:"Lámpara de escritorio"}],
 ["lamptecho","bed",5,"lampara-techo",{en:"Ceiling lamp",de:"Deckenlampe",es:"Lámpara de techo"}],
 ["cortinas","bed",30,"cortinas-flores",{en:"Floral curtains",de:"Vorhänge mit Blumenmuster",es:"Cortinas floreadas"},2],
-["espejo","bath",20,"",{en:"Mirror",de:"Spiegel",es:"Espejo"}],
+["espejo","bath",20,"gabinete-espejo",{en:"Bathroom mirror cabinet with lights",de:"Bad-Spiegelschrank mit Beleuchtung",es:"Gabinete de baño con espejo y luces"}],
 ["lupa","bath",5,"espejo-lupa",{en:"IKEA FRÄCK magnifying mirror",de:"IKEA FRÄCK Vergrößerungsspiegel",es:"Espejo de aumento IKEA FRÄCK"}],
 ["estante","bath",25,"estante-bano",{en:"Tall black bathroom shelf",de:"Hohes schwarzes Badregal",es:"Estante alto negro de baño"}],
 ["lavadora","bath",80,"lavadora",{en:"Bauknecht washing machine, 7 kg",de:"Bauknecht Waschmaschine, 7 kg",es:"Lavadora Bauknecht, 7 kg"}],
@@ -335,12 +335,12 @@ const SALE=[
 ["azules","living",25,"cortinas-azules",{en:"IKEA curtains, blue",de:"IKEA Vorhänge, blau",es:"Cortinas azules IKEA"},4],
 ["blancas","living",15,"cortinas-blancas",{en:"Sheer white curtains",de:"Weiße, transparente Gardinen",es:"Cortinas blancas translúcidas"},7],
 ["florero","living",10,"florero",{en:"White floor vase with dried flowers",de:"Weiße Bodenvase mit Trockenblumen",es:"Florero blanco con flores secas"}],
-["vasos","kitchen",5,"",{en:"Glasses",de:"Gläser",es:"Vasos"}],
+["vasos","kitchen",5,"vasos-vidrio",{en:"Glasses",de:"Gläser",es:"Vasos"}],
 ["batidora","kitchen",15,"batidora",{en:"Braun hand blender",de:"Braun Stabmixer",es:"Batidora de mano Braun"}],
 ["orgaseo","kitchen",2,"",{en:"Cleaning supplies organiser",de:"Putzmittel-Organizer",es:"Organizador de limpieza"}],
-["ropero","hall",30,"ropero",{en:"Hall wardrobe with mirrors & drawers",de:"Garderobenschrank mit Spiegeln & Schubladen",es:"Ropero de entrada con espejos y cajones"}],
-["banco","hall",5,"mueble-entrada",{en:"Hall bench with drawer",de:"Flurbank mit Schublade",es:"Mueble de entrada con cajón"}],
-["perchero","hall",5,"perchero",{en:"Wall coat rack, 3 panels",de:"Wandgarderobe, 3 Paneele",es:"Perchero de pared, 3 paneles"}],
+["ropero","hall",30,"ropero-entrada",{en:"Hall wardrobe with mirrors & drawers",de:"Garderobenschrank mit Spiegeln & Schubladen",es:"Ropero de entrada con espejos y cajones"}],
+["banco","hall",5,"zapatera",{en:"Hall shoe cabinet",de:"Schuhschrank für den Flur",es:"Zapatera de entrada"}],
+["perchero","hall",5,"perchero-pared",{en:"Wall coat rack, 3 panels",de:"Wandgarderobe, 3 Paneele",es:"Perchero de pared, 3 paneles"}],
 ["rackalm","store",15,"estante-almacen",{en:"Storage shelving unit",de:"Lagerregal",es:"Mueble organizador (estantería)"}],
 ["zapatos","store",5,"rack-zapatos",{en:"Shoe rack",de:"Schuhregal",es:"Rack de zapatos"}],
 ["tendedero","store",5,"",{en:"Clothes drying racks",de:"Wäscheständer",es:"Tendederos"}],
@@ -370,7 +370,7 @@ const BUNDLE=900;
 // WhatsApp number that receives requests: digits only with country code, e.g. "4915112345678". Empty = button hidden.
 const WA="525527609076";
 // Real photos with a background fill the tile; the rest sit on white.
-const COVER=new Set(["cortinas-flores","lampara-pie","escritorio","mesas-centro","escritorio-peq","silla-negra","cortinas-azules","cortinas-blancas","florero","ropero","mueble-entrada","perchero","calathea","monstera","pilea","helecho","sofa","alfombra","arenero"]);
+const COVER=new Set(["cortinas-flores","lampara-pie","escritorio","mesas-centro","escritorio-peq","silla-negra","cortinas-azules","cortinas-blancas","florero","zapatera","vasos-vidrio","calathea","monstera","pilea","helecho","sofa","alfombra","arenero"]);
 // Manufacturer/shop pictures rather than our own photo.
 const STOCK=new Set(["cama","closet","espejo-lupa","banquito","lampara-sala","tocadiscos","sillas-comedor","estanterias","batidora"]);
 const GAL=[["sala-sofa",{en:"Living room with sofa corner",de:"Wohnzimmer mit Sofaecke",es:"Sala con sofá"}],["sala-bife",{en:"Living room towards the window",de:"Wohnzimmer Richtung Fenster",es:"Sala hacia el ventanal"}],["comedor",{en:"Dining area",de:"Essbereich",es:"Comedor"}],["escritorio",{en:"Work corner by the window",de:"Arbeitsecke am Fenster",es:"Rincón de trabajo junto al ventanal"}],["cocina",{en:"Fitted kitchen",de:"Einbauküche",es:"Cocina integral"}],["cocina-2",{en:"Kitchen with dishwasher and oven",de:"Küche mit Geschirrspüler und Backofen",es:"Cocina con lavavajillas y horno"}],["dormitorio",{en:"Bedroom",de:"Schlafzimmer",es:"Recámara"}],["dormitorio-2",{en:"Bedroom with floor-to-ceiling window",de:"Schlafzimmer mit bodentiefem Fenster",es:"Recámara con ventanal"}],["bano",{en:"Bathroom with walk-in shower",de:"Bad mit bodengleicher Dusche",es:"Baño con regadera a ras de piso"}],["bano-2",{en:"Washbasin and mirror cabinet",de:"Waschbecken und Spiegelschrank",es:"Lavabo y gabinete con espejo"}],["recibidor",{en:"Hall and entrance door",de:"Flur und Eingangstür",es:"Recibidor y puerta de entrada"}],["recibidor-2",{en:"Hall",de:"Flur",es:"Recibidor"}],["terraza",{en:"Private terrace",de:"Eigene Terrasse",es:"Terraza propia"}],["exterior",{en:"Terrace and garden from outside",de:"Terrasse und Garten von außen",es:"Terraza y jardín desde afuera"}],["almacen",{en:"Storage room",de:"Abstellraum",es:"Bodega"}]];

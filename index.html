@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://joaquinvsoto.github.io/degnerstrasse-20/img/fotos/sala-sofa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(new URLSearchParams(location.search).has("muebles"))document.documentElement.classList.add("only")</script>
 <style>
 /* VOICE: calm, trustworthy, practical — a landlord's exposé, not an ad.
    IDEA: a printed Wohnungs-Exposé: photo, floor plan, facts sheet, then the furniture price list.
@@ -137,11 +138,13 @@ dialog{border:0;padding:0;color:inherit}html:has(dialog[open]){overflow:hidden}
 @media(max-width:600px){table{font-size:14px}th{width:42%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item .p{font-size:19px}.item .b{padding:10px}.item .t{font-size:15px;overflow-wrap:break-word;hyphens:auto}.cart{padding:10px 12px;gap:8px}.cart .grow{flex:1 1 100%}.cart .btn{flex:1}.bundle{padding:18px}.bundle .btn{width:100%}.facts strong{font-size:19px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{min-height:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.planbox polygon{transition:none}}
 @media(max-width:400px){.hero h1{font-size:8.2vw}h2{font-size:7.4vw;hyphens:auto}.btn,.chip{padding-inline:12px}}
+/* ?muebles: furniture-only view, shared as /muebles/ */
+.only :is(.hero,.hero+section,#photos,#plan,#details,#apply,#contact,.links a:not(.apt)),html:not(.only) .apt{display:none}.only #furniture{padding-top:28px}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b>Degnerstraße 20</b>
-<div class="links"><a href="#furniture" data-t="navFurn"></a><a href="#contact" data-t="navContact"></a><a href="#photos" data-t="navPhotos"></a><a href="#plan" data-t="navPlan"></a><a href="#details" data-t="navDetails"></a><a href="#apply" data-t="navApply"></a></div>
+<div class="links"><a class="apt" href="./" data-t="navApt"></a><a href="#furniture" data-t="navFurn"></a><a href="#contact" data-t="navContact"></a><a href="#photos" data-t="navPhotos"></a><a href="#plan" data-t="navPlan"></a><a href="#details" data-t="navDetails"></a><a href="#apply" data-t="navApply"></a></div>
 <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="es">ES</button></div></div></nav>
 
 <header class="hero"><div class="in">
@@ -213,7 +216,7 @@ dialog{border:0;padding:0;color:inherit}html:has(dialog[open]){overflow:hidden}
 <script>
 {
 const T={
-en:{navPhotos:"Photos",navPlan:"Floor plan",navDetails:"Details",navApply:"How to apply",navFurn:"Furniture",
+en:{navPhotos:"Photos",navPlan:"Floor plan",navDetails:"Details",navApply:"How to apply",navFurn:"Furniture",navApt:"See the apartment",
 avail:"Available from 1 March 2027",title:"Modern 2-room new-build apartment with terrace in Alt-Hohenschönhausen",
 intro:"New build from 2025, approx. 60.5 m² on the ground floor: bright living/dining room with a fully fitted open kitchen, a quiet bedroom, modern shower room, storage room and a private terrace. Parquet floors, floor-to-ceiling windows and exterior roller shutters.",
 photosH:"Photos",planH:"Floor plan",planLead:"Tap a room on the plan to see its photos. The plan is schematic and not to scale.",
@@ -235,7 +238,7 @@ contactH:"Interested?",navContact:"Contact",contact:"Send us a message through o
 foot:"Degnerstraße 20, 13053 Berlin · Private listing by the current tenants. All information without guarantee; the rental contract is concluded with the property management.",
 msgIntro:"Hello! I saw your furniture list for Degnerstraße 20 and I am interested in:",msgEnd:"Could we arrange a time to see and pick them up? Thanks!",
 },
-de:{navPhotos:"Fotos",navPlan:"Grundriss",navDetails:"Details",navApply:"Bewerbung",navFurn:"Möbel",
+de:{navPhotos:"Fotos",navPlan:"Grundriss",navDetails:"Details",navApply:"Bewerbung",navFurn:"Möbel",navApt:"Zur Wohnung",
 avail:"Frei ab 1. März 2027",title:"Moderne 2-Zimmer-Neubauwohnung mit Terrasse in Alt-Hohenschönhausen",
 intro:"Neubau (Erstbezug 2025), ca. 60,5 m² im Erdgeschoss: heller Wohn-/Essbereich mit offener Einbauküche, ruhiges Schlafzimmer, modernes Duschbad, Abstellraum und eigene Terrasse. Parkett, bodentiefe Fenster und Außenrollläden.",
 photosH:"Fotos",planH:"Grundriss",planLead:"Tippe auf einen Raum, um seine Fotos zu sehen. Der Grundriss ist schematisch und nicht maßstabsgetreu.",
@@ -257,7 +260,7 @@ contactH:"Interesse?",navContact:"Kontakt",contact:"Schreib uns über unsere Anz
 foot:"Degnerstraße 20, 13053 Berlin · Private Anzeige der aktuellen Mieter. Alle Angaben ohne Gewähr; der Mietvertrag wird mit der Hausverwaltung geschlossen.",
 msgIntro:"Hallo! Ich habe eure Möbelliste für die Degnerstraße 20 gesehen und interessiere mich für:",msgEnd:"Können wir einen Termin zum Anschauen und Abholen ausmachen? Danke!",
 },
-es:{navPhotos:"Fotos",navPlan:"Plano",navDetails:"Detalles",navApply:"Cómo aplicar",navFurn:"Muebles",
+es:{navPhotos:"Fotos",navPlan:"Plano",navDetails:"Detalles",navApply:"Cómo aplicar",navFurn:"Muebles",navApt:"Ver el departamento",
 avail:"Disponible desde el 1 de marzo de 2027",title:"Departamento moderno de 2 ambientes en obra nueva con terraza en Alt-Hohenschönhausen",
 intro:"Obra nueva (2025), aprox. 60.5 m² en planta baja: sala-comedor luminosa con cocina integral abierta y equipada, recámara tranquila, baño moderno con regadera, bodega y terraza propia. Parquet, ventanales de piso a techo y persianas exteriores.",
 photosH:"Fotos",planH:"Plano",planLead:"Toca un espacio del plano para ver sus fotos. El plano es esquemático y no está a escala.",
@@ -376,6 +379,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const nav=(navigator.language||"en").slice(0,2);
+const ONLY=document.documentElement.classList.contains("only");
 let L=store.get("lang",["en","de","es"].includes(nav)?nav:"de");
 let sel=new Set(store.get("sel",[]).filter(id=>[...SALE,...FREE].some(i=>i[0]===id)));let filt="all";let cur="living";
 const eur=v=>v.toLocaleString(L==="en"?"en-GB":"de-DE")+" €";
@@ -490,7 +494,7 @@ d.setFont("helvetica","bold").setFontSize(15);txt(all?t.bunLine:t.total,X+3,y);t
 y+=9;d.setFont("helvetica","normal").setFontSize(9).setTextColor(91,102,108);txt(t.pF,X+3,y);
 d.save("Degnerstrasse-20-"+t.pT.replace(/[^A-Za-z]+/g,"-").replace("M-bel","Moebel")+".pdf")}
 
-function render(){document.documentElement.lang=L;
+function render(){document.documentElement.lang=L;if(ONLY)document.title=T[L].furnH+" · Degnerstraße 20";
 document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
 document.querySelectorAll("[data-t]").forEach(e=>{const v=T[L][e.dataset.t];if(typeof v==="string")e.textContent=v});
 $("#facts").innerHTML=FACTS.map(f=>`<div><span>${esc(f[1][L])}</span><strong>${esc(typeof f[2]==="string"?(L==="en"?f[2]:f[2].replace(",","#").replace(".",",").replace("#",".")):f[2][L])}</strong></div>`).join("");
@@ -532,7 +536,9 @@ const step=d=>{const g=$("#gal");g.scrollBy({left:d*(g.firstElementChild.offsetW
 $("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
 $("#gal").addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});$("#gal").tabIndex=0;
 render();
-{const m=location.hash.match(/^#p-(\w+)$/);if(m)openPd(m[1])}
+{const m=location.hash.match(/^#p-(\w+)$/);if(m)openPd(m[1]);
+// The text is drawn by script, so the browser cannot land on a section by itself.
+else if(/^#[a-z]+$/.test(location.hash)){const s=$(location.hash);if(s)s.scrollIntoView({behavior:"instant"})}}
 }
 </script>
 </body>
